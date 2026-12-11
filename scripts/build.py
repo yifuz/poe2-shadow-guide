@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MD_PATH = ROOT_DIR / "guide.md"
 IMG_DIR = ROOT_DIR / "images"
+ICON_DIR = IMG_DIR / "icons"
 INDEX_OUT = ROOT_DIR / "index.html"
 DIST_DIR = ROOT_DIR / "dist"
 EDGE_CANDIDATES = [
@@ -16,6 +17,85 @@ EDGE_CANDIDATES = [
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
 ]
+
+# Mapping from exact Traditional Chinese in-game names to (icon_stem, kind)
+# kind: "skill" | "support" | "passive"
+ICON_SPECS: list[tuple[str, str, str]] = [
+    # Active / Trap / Aura / Curse Skills
+    ("彈片陷阱", "shrapnel_trap", "skill"),
+    ("毒蛇打擊", "viper_strike", "skill"),
+    ("冰凍陷阱", "freezing_trap", "skill"),
+    ("虛空匕首", "ethereal_knives", "skill"),
+    ("寒霜爆", "frost_bomb", "skill"),
+    ("暗影斗篷", "shroud", "skill"),
+    ("震盪陷阱", "concussive_trap", "skill"),
+    ("閃電風暴", "thunderstorm", "skill"),
+    ("冰霜之捷", "herald_of_ice", "skill"),
+    ("冰凍印記", "freezing_mark", "skill"),
+    ("感電陷阱", "electrocution_trap", "skill"),
+    ("引爆", "detonate", "skill"),
+    ("拾荒者護板", "scrap_collector", "skill"),
+    ("群集陷阱", "cluster_trap", "skill"),
+    ("虛無陷阱", "null_trap", "skill"),
+    ("絕望", "despair", "skill"),
+    ("脆弱", "vulnerability", "skill"),
+    ("風魔舞者", "wind_dancer", "skill"),
+    ("飛鏢陷阱", "dart_trap", "skill"),
+    # Support Gems (longer names with tier numerals first)
+    ("野性殘暴 II", "brutality_2", "support"),
+    ("野性殘暴 I", "brutality_1", "support"),
+    ("野性殘暴", "brutality_1", "support"),
+    ("霜咬 II", "ice_bite_2", "support"),
+    ("霜咬 I", "ice_bite_1", "support"),
+    ("霜咬", "ice_bite_1", "support"),
+    ("集中範圍", "concentrated_area", "support"),
+    ("元素武裝 II", "elemental_armament_2", "support"),
+    ("元素武裝 I", "elemental_armament_1", "support"),
+    ("元素武裝", "elemental_armament_1", "support"),
+    ("重新佈署 II", "rearm_2", "support"),
+    ("重新佈署 I", "rearm_1", "support"),
+    ("重新佈署", "rearm_1", "support"),
+    ("範圍擴大 II", "magnified_area_2", "support"),
+    ("範圍擴大 I", "magnified_area_1", "support"),
+    ("範圍擴大", "magnified_area_1", "support"),
+    ("審慎", "deliberation", "support"),
+    ("強力曝曬", "potent_exposure", "support"),
+    ("延長持續時間 I", "prolonged_duration_1", "support"),
+    ("延長持續時間", "prolonged_duration_1", "support"),
+    ("深度冰凍", "deep_freeze", "support"),
+    ("永恆印記", "eternal_mark", "support"),
+    ("神經超載", "neural_overload", "support"),
+    ("亢奮", "innervate", "support"),
+    ("隱匿", "conceal", "support"),
+    ("和諧殘跡 II", "harmonic_remnants_2", "support"),
+    ("和諧殘跡", "harmonic_remnants_2", "support"),
+    ("混沌同調", "chaos_attunement", "support"),
+    ("強效詛咒", "heightened_curse", "support"),
+    ("效能 II", "efficiency_2", "support"),
+    ("效能", "efficiency_2", "support"),
+    ("擊退", "knockback", "support"),
+    ("活躍閃電 II", "living_lightning_2", "support"),
+    ("活躍閃電", "living_lightning_2", "support"),
+    # Passive Tree Notables
+    ("靈巧雙手", "nimble_hands", "passive"),
+    ("弱點", "weak_points", "passive"),
+    ("震擊攻擊", "concussive_attack", "passive"),
+]
+
+
+def build_icon_lookup() -> dict[str, tuple[str, str]]:
+    lookup: dict[str, tuple[str, str]] = {}
+    for name, stem, kind in ICON_SPECS:
+        for ext in (".webp", ".png"):
+            p = ICON_DIR / f"{stem}{ext}"
+            if p.exists():
+                lookup[name] = (f"images/icons/{p.name}", kind)
+                break
+    return lookup
+
+
+ICON_LOOKUP = build_icon_lookup()
+SORTED_ICON_NAMES = sorted(ICON_LOOKUP.keys(), key=len, reverse=True)
 
 
 def resolve_img_src(src: str, embed_base64: bool) -> str:
@@ -25,38 +105,92 @@ def resolve_img_src(src: str, embed_base64: bool) -> str:
     if not p.exists():
         p = IMG_DIR / Path(src).name
     data = p.read_bytes()
-    return f"data:image/png;base64,{base64.b64encode(data).decode('ascii')}"
+    mime = "image/webp" if p.suffix.lower() == ".webp" else "image/png"
+    return f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
 
 
-def inline_md(text: str) -> str:
+def render_icon_chip(label: str, embed_base64: bool, prefix: str = "", size_cls: str = "") -> str:
+    info = ICON_LOOKUP.get(label)
+    if not info:
+        return f"<strong>{html.escape(prefix + label)}</strong>"
+    rel_src, kind = info
+    img_src = resolve_img_src(rel_src, embed_base64)
+    cls = f"game-icon icon-{kind}" + (f" {size_cls}" if size_cls else "")
+    prefix_html = f'<span class="icon-prefix">{html.escape(prefix)}</span>' if prefix else ""
+    return (
+        f'<span class="game-chip chip-{kind}">'
+        f"{prefix_html}"
+        f'<img class="{cls}" src="{img_src}" alt="{html.escape(label)}" loading="lazy">'
+        f'<strong>{html.escape(label)}</strong>'
+        f"</span>"
+    )
+
+
+def decorate_bold_token(raw_inner: str, embed_base64: bool) -> str:
+    # Exact match
+    if raw_inner in ICON_LOOKUP:
+        return render_icon_chip(raw_inner, embed_base64)
+    # Match optional count prefix such as "4× 彈片陷阱", "2 个 冰凍陷阱", "1× 感電陷阱"
+    m_pref = re.match(r'^(\d+\s*[×x个個]\s*)(.+)$', raw_inner)
+    if m_pref and m_pref.group(2) in ICON_LOOKUP:
+        return render_icon_chip(m_pref.group(2), embed_base64, prefix=m_pref.group(1))
+    # Match combined phrase containing a known skill/support name only if it's e.g. "16 级做 6 词 2 孔 甕陷阱" (no icon)
+    # Also handle "6 级前..." etc. — do NOT blindly inject into long headings
+    return f"<strong>{html.escape(raw_inner)}</strong>"
+
+
+def inline_md(text: str, embed_base64: bool = False) -> str:
     text = text.replace("<br/>", "___BR___").replace("<br>", "___BR___")
+
+    # Protect bold spans so we can cleanly replace matching skills/supports/passives with icon chips
+    bold_tokens: list[str] = []
+
+    def _capture_bold(m: re.Match) -> str:
+        idx = len(bold_tokens)
+        bold_tokens.append(decorate_bold_token(m.group(1), embed_base64))
+        return f"___BOLD_{idx}___"
+
+    text = re.sub(r'\*\*([^*]+)\*\*', _capture_bold, text)
     text = html.escape(text)
     text = text.replace("___BR___", "<br>")
+
+    # Links [text](url)
     text = re.sub(
         r'\[([^\]]+)\]\((https?://[^)]+)\)',
         r'<a href="\2" target="_blank" rel="noopener">\1</a>',
         text,
     )
+    # Inline code `...`
     text = re.sub(r'`([^`]+)`', r'<span class="badge-order">\1</span>', text)
-    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    # Italic *...*
     text = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', text)
+
+    # Restore bold / icon chips
+    for idx, tok_html in enumerate(bold_tokens):
+        text = text.replace(f"___BOLD_{idx}___", tok_html)
     return text
 
 
-def render_roadmap() -> str:
+def render_roadmap(embed_base64: bool) -> str:
     steps = [
-        ("Lv 1–5", "海滩起步", "暗影斗篷 + 虛空匕首<br>冰凍陷阱 / 毒蛇打擊"),
-        ("Lv 6–14", "碎冰成型", "冰凍陷阱 冻结<br>震盪陷阱 碎冰爆发"),
-        ("Lv 15–30", "16 级质变", "做 6 词 2 孔 甕陷阱<br>冰凍印記 + 冰霜之捷"),
-        ("Lv 31–51", "闇影核爆", "感電陷阱 + 引爆<br>潜行 30 闇影 60% 增伤"),
-        ("Lv 52+", "物理大转型", "群集陷阱 单体爆发<br>虛無陷阱 清图 + 絕望"),
+        ("Lv 1–5", "海滩起步", ["暗影斗篷", "虛空匕首", "冰凍陷阱", "毒蛇打擊"], "潜行起手 + 冰凍/穿刺过渡"),
+        ("Lv 6–14", "碎冰成型", ["冰凍陷阱", "震盪陷阱"], "冻结目标 + 震盪碎冰高爆发"),
+        ("Lv 15–30", "16 级质变", ["冰凍印記", "冰霜之捷"], "16 级做 6 词 2 孔甕陷阱"),
+        ("Lv 31–51", "闇影核爆", ["感電陷阱", "引爆"], "潜行 30 闇影引爆 +60% 增伤"),
+        ("Lv 52+", "物理大转型", ["群集陷阱", "虛無陷阱", "絕望"], "群集单体 + 虛無一键清图"),
     ]
     cards = []
-    for idx, (lvl, title, desc) in enumerate(steps):
+    for idx, (lvl, title, skills, desc) in enumerate(steps):
+        icons_html = "".join(
+            f'<img class="flow-mini-icon" src="{resolve_img_src(ICON_LOOKUP[s][0], embed_base64)}" alt="{s}" title="{s}">'
+            for s in skills
+            if s in ICON_LOOKUP
+        )
         cards.append(
             f'<div class="flow-card">'
             f'<div class="flow-lvl">{lvl}</div>'
             f'<div class="flow-title">{title}</div>'
+            f'<div class="flow-icons">{icons_html}</div>'
             f'<div class="flow-desc">{desc}</div>'
             f'</div>'
         )
@@ -65,7 +199,51 @@ def render_roadmap() -> str:
     return '<div class="flow-wrap">' + "".join(cards) + "</div>"
 
 
-def render_list(list_lines: list[str]) -> str:
+def try_render_notable_cards(list_lines: list[str], embed_base64: bool) -> str | None:
+    """Detect the 3-item Notable Priority ordered list and render dedicated PoE passive cards."""
+    if len(list_lines) != 3:
+        return None
+    parsed = []
+    for raw in list_lines:
+        m = re.match(r'^\s*(\d+)\.\s+\*\*([^*]+)\*\*（([^）]+)）：(.+)$', raw.strip())
+        if not m:
+            return None
+        num, tc_name, en_name, desc = m.groups()
+        if tc_name not in ICON_LOOKUP or ICON_LOOKUP[tc_name][1] != "passive":
+            return None
+        parsed.append((num, tc_name, en_name, desc))
+
+    cards = ['<div class="notable-grid">']
+    for num, tc_name, en_name, desc in parsed:
+        img_src = resolve_img_src(ICON_LOOKUP[tc_name][0], embed_base64)
+        # Render backticked stats as clean stat lines
+        stat_parts = [s.strip().strip("`") for s in desc.split("；") if s.strip()]
+        # Split comma-separated backticks cleanly if present
+        stats_html = "".join(
+            f'<div class="notable-stat">{inline_md(part, embed_base64)}</div>'
+            for part in stat_parts
+        )
+        cards.append(
+            f'<div class="notable-card">'
+            f'  <div class="notable-icon-ring">'
+            f'    <span class="notable-rank">{num}</span>'
+            f'    <img src="{img_src}" alt="{html.escape(tc_name)}" loading="lazy">'
+            f'  </div>'
+            f'  <div class="notable-info">'
+            f'    <div class="notable-name">{html.escape(tc_name)} <span class="notable-en">{html.escape(en_name)}</span></div>'
+            f'    <div class="notable-stats">{stats_html}</div>'
+            f'  </div>'
+            f'</div>'
+        )
+    cards.append("</div>")
+    return "\n".join(cards)
+
+
+def render_list(list_lines: list[str], embed_base64: bool) -> str:
+    notable_html = try_render_notable_cards(list_lines, embed_base64)
+    if notable_html is not None:
+        return notable_html
+
     is_ordered = bool(re.match(r'^\d+\.\s+', list_lines[0].strip()))
     tag = "ol" if is_ordered else "ul"
     html_parts = [f"<{tag}>"]
@@ -74,7 +252,7 @@ def render_list(list_lines: list[str]) -> str:
         raw = list_lines[idx]
         indent = len(raw) - len(raw.lstrip(" "))
         content = re.sub(r'^(\s*[-*]|\s*\d+\.)\s+', '', raw)
-        html_parts.append(f"<li>{inline_md(content)}")
+        html_parts.append(f"<li>{inline_md(content, embed_base64)}")
         nested = []
         while idx + 1 < len(list_lines) and (
             len(list_lines[idx + 1]) - len(list_lines[idx + 1].lstrip(" "))
@@ -82,14 +260,14 @@ def render_list(list_lines: list[str]) -> str:
             idx += 1
             nested.append(list_lines[idx])
         if nested:
-            html_parts.append(render_list(nested))
+            html_parts.append(render_list(nested, embed_base64))
         html_parts.append("</li>")
         idx += 1
     html_parts.append(f"</{tag}>")
     return "".join(html_parts)
 
 
-def render_block_lines(blines: list[str]) -> str:
+def render_block_lines(blines: list[str], embed_base64: bool) -> str:
     res = []
     buf_list = []
     for ln in blines:
@@ -100,11 +278,11 @@ def render_block_lines(blines: list[str]) -> str:
             buf_list.append(ln)
         else:
             if buf_list:
-                res.append(render_list(buf_list))
+                res.append(render_list(buf_list, embed_base64))
                 buf_list = []
-            res.append(f"<p>{inline_md(s)}</p>")
+            res.append(f"<p>{inline_md(s, embed_base64)}</p>")
     if buf_list:
-        res.append(render_list(buf_list))
+        res.append(render_list(buf_list, embed_base64))
     return "".join(res)
 
 
@@ -135,7 +313,7 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
             while i < n and not lines[i].strip().startswith("```"):
                 i += 1
             i += 1
-            out.append(render_roadmap())
+            out.append(render_roadmap(embed_base64))
             continue
 
         if stripped.startswith("````carousel"):
@@ -162,12 +340,12 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
         if stripped.startswith("## "):
             section_idx += 1
             title = stripped[3:].strip()
-            out.append(f'<h2 id="sec-{section_idx}">{inline_md(title)}</h2>')
+            out.append(f'<h2 id="sec-{section_idx}">{inline_md(title, embed_base64)}</h2>')
             i += 1
             continue
         if stripped.startswith("### "):
             title = stripped[4:].strip()
-            out.append(f'<h3 id="sub-{section_idx}-{i}">{inline_md(title)}</h3>')
+            out.append(f'<h3 id="sub-{section_idx}-{i}">{inline_md(title, embed_base64)}</h3>')
             i += 1
             continue
 
@@ -200,7 +378,7 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
                     "warning": "⚠️ 当前未完待续提醒",
                     "caution": "🚨 重要警告",
                 }
-                body_html = render_block_lines(bq_lines[1:])
+                body_html = render_block_lines(bq_lines[1:], embed_base64)
                 out.append(
                     f'<div class="callout callout-{kind}">'
                     f'<div class="callout-title">{label_map[kind]}</div>'
@@ -208,7 +386,7 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
                     f'</div>'
                 )
             else:
-                body_html = render_block_lines(bq_lines)
+                body_html = render_block_lines(bq_lines, embed_base64)
                 out.append(f'<blockquote class="combo-box">{body_html}</blockquote>')
             continue
 
@@ -222,13 +400,13 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
                 i += 1
             tbl = ['<div class="table-wrap"><table><thead><tr>']
             for h in headers:
-                tbl.append(f"<th>{inline_md(h)}</th>")
+                tbl.append(f"<th>{inline_md(h, embed_base64)}</th>")
             tbl.append("</tr></thead><tbody>")
             for r in rows:
                 tbl.append("<tr>")
                 for idx_c, c in enumerate(r):
                     cls = ' class="col-first"' if idx_c == 0 else ""
-                    tbl.append(f"<td{cls}>{inline_md(c)}</td>")
+                    tbl.append(f"<td{cls}>{inline_md(c, embed_base64)}</td>")
                 tbl.append("</tr>")
             tbl.append("</tbody></table></div>")
             out.append("".join(tbl))
@@ -242,7 +420,7 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
             ):
                 list_lines.append(lines[i])
                 i += 1
-            out.append(render_list(list_lines))
+            out.append(render_list(list_lines, embed_base64))
             continue
 
         para = []
@@ -253,7 +431,7 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
         ):
             para.append(lines[i].strip())
             i += 1
-        out.append(f'<p>{inline_md(" ".join(para))}</p>')
+        out.append(f'<p>{inline_md(" ".join(para), embed_base64)}</p>')
 
     return "\n".join(out)
 
@@ -277,6 +455,12 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     --accent: #e0b36a;
     --accent-2: #7cc4fa;
     --strong: #f6d594;
+    --chip-skill-bg: rgba(224, 179, 106, 0.10);
+    --chip-skill-bd: rgba(224, 179, 106, 0.35);
+    --chip-support-bg: rgba(124, 196, 250, 0.09);
+    --chip-support-bd: rgba(124, 196, 250, 0.30);
+    --chip-passive-bg: rgba(245, 194, 87, 0.13);
+    --chip-passive-bd: rgba(245, 194, 87, 0.45);
     --table-head: #222938;
     --table-stripe: rgba(255,255,255,0.025);
     --callout-imp-bg: rgba(224, 179, 106, 0.10);
@@ -299,6 +483,12 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     --accent: #9a5b13;
     --accent-2: #1d5fa8;
     --strong: #873e09;
+    --chip-skill-bg: #fdf6ea;
+    --chip-skill-bd: #e2c28b;
+    --chip-support-bg: #eef5fc;
+    --chip-support-bd: #b7d3ef;
+    --chip-passive-bg: #fef7e0;
+    --chip-passive-bd: #dfc06c;
     --table-head: #eef1f6;
     --table-stripe: #fafbfd;
     --callout-imp-bg: #fff8eb;
@@ -318,7 +508,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     background: var(--bg);
     color: var(--text);
     font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-    line-height: 1.7;
+    line-height: 1.72;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
   }}
@@ -333,7 +523,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     padding: 10px 16px;
   }}
   .topbar-inner {{
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -373,7 +563,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
   .theme-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
 
   .container {{
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 22px auto 60px;
     padding: 0 18px;
   }}
@@ -437,11 +627,156 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
   }}
   p {{ margin: 10px 0; }}
   ul, ol {{ margin: 8px 0 14px; padding-left: 22px; }}
-  li {{ margin: 5px 0; }}
+  li {{ margin: 6px 0; }}
   hr {{ border: none; border-top: 1px dashed var(--border); margin: 26px 0; }}
   strong {{ color: var(--strong); font-weight: 700; }}
   a {{ color: var(--accent-2); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
+
+  /* Inline game skill / support / passive icon chips */
+  .game-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 7px 1px 3px;
+    margin: 1px 1px;
+    border-radius: 6px;
+    vertical-align: -4px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }}
+  .chip-skill {{
+    background: var(--chip-skill-bg);
+    border-color: var(--chip-skill-bd);
+  }}
+  .chip-support {{
+    background: var(--chip-support-bg);
+    border-color: var(--chip-support-bd);
+  }}
+  .chip-passive {{
+    background: var(--chip-passive-bg);
+    border-color: var(--chip-passive-bd);
+  }}
+  .chip-support strong {{
+    color: var(--accent-2);
+  }}
+  .icon-prefix {{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-left: 3px;
+  }}
+  .game-icon {{
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: #0d1017;
+    padding: 1px;
+  }}
+  .icon-support {{
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+  }}
+  .icon-passive {{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #d4a44c;
+    padding: 1px;
+  }}
+
+  /* Dedicated Notable Passive Cards */
+  .notable-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }}
+  .notable-card {{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px;
+    break-inside: avoid;
+  }}
+  .notable-icon-ring {{
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #242018 0%, #0d0f14 75%);
+    border: 2.5px solid #d9a74a;
+    box-shadow: 0 0 12px rgba(217, 167, 74, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }}
+  .notable-icon-ring img {{
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 50%;
+  }}
+  .notable-rank {{
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111318;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }}
+  .notable-info {{
+    min-width: 0;
+    flex: 1;
+  }}
+  .notable-name {{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--strong);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }}
+  .notable-en {{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+  }}
+  .notable-stats {{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }}
+  .notable-stat {{
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.45;
+  }}
+  .notable-stat .badge-order {{
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 0;
+  }}
 
   .badge-order {{
     display: inline-block;
@@ -465,7 +800,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
   }}
   .flow-card {{
     flex: 1 1 0;
-    min-width: 145px;
+    min-width: 152px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent);
@@ -481,13 +816,28 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
   .flow-title {{
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     color: var(--text);
+  }}
+  .flow-icons {{
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }}
+  .flow-mini-icon {{
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #0d1017;
+    border: 1px solid var(--chip-skill-bd);
+    padding: 2px;
   }}
   .flow-desc {{
     font-size: 12.5px;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.48;
   }}
   .flow-arrow {{
     display: flex;
@@ -524,6 +874,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     border-left: 4px solid var(--accent-2);
     border-radius: 8px;
     break-inside: avoid;
+    line-height: 2.0;
   }}
   .combo-box p {{ margin: 4px 0; }}
 
@@ -543,7 +894,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     padding: 9px 12px;
     text-align: left;
     border-bottom: 1px solid var(--border);
-    vertical-align: top;
+    vertical-align: middle;
   }}
   th {{
     font-weight: 700;
@@ -610,6 +961,9 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     box-shadow: 0 10px 40px rgba(0,0,0,0.6);
   }}
 
+  @media (max-width: 820px) {{
+    .notable-grid {{ grid-template-columns: 1fr; }}
+  }}
   @media (max-width: 720px) {{
     .content {{ padding: 18px 14px; }}
     .hero {{ padding: 18px 16px; }}
@@ -643,10 +997,16 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     .content {{ padding: 0; border: none; background: #ffffff !important; }}
     h2 {{ font-size: 15px; margin: 18px 0 8px; padding-bottom: 4px; break-after: avoid; }}
     h3 {{ font-size: 13px; margin: 14px 0 6px; break-after: avoid; }}
+    .game-icon {{ width: 16px; height: 16px; }}
     .flow-wrap {{ overflow: visible; gap: 5px; margin: 10px 0 12px; break-inside: avoid; }}
     .flow-card {{ min-width: 0; padding: 7px 7px; background: #f6f8fb !important; }}
+    .flow-mini-icon {{ width: 18px; height: 18px; }}
     .flow-title {{ font-size: 11.5px; }}
     .flow-desc {{ font-size: 10px; }}
+    .notable-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }}
+    .notable-card {{ padding: 8px; background: #f8f9fb !important; }}
+    .notable-icon-ring {{ width: 38px; height: 38px; }}
+    .notable-icon-ring img {{ width: 28px; height: 28px; }}
     .table-wrap {{ overflow: visible; margin: 8px 0 12px; border-radius: 6px; }}
     table {{ font-size: 10.5px; }}
     th, td {{ padding: 5px 7px; }}
@@ -684,7 +1044,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
         <span class="tag">简中正文 · 繁中游戏术语</span>
       </div>
       <h1>Fubgun《流放之路 2》1.0 暗影开荒完整攻略</h1>
-      <p class="hero-sub">涵盖 Lv 1–52+ 全阶段技能连法、Boss 爆发循环、16 级做装节奏、原站高清面板截图与全章节永久奖励速查</p>
+      <p class="hero-sub">涵盖 Lv 1–52+ 全阶段技能连法（含官方技能/辅助/天赋图标）、Boss 爆发循环、16 级做装节奏、原站高清面板截图与全章节永久奖励速查</p>
     </header>
 
     <main class="content">
@@ -692,7 +1052,7 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     </main>
 
     <footer class="footer">
-      最近构建同步：{updated_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
+      最近构建同步：{updated_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
     </footer>
   </div>
 
@@ -735,7 +1095,10 @@ def main():
     # 1. Fast online site index.html (relative image paths)
     web_body = parse_markdown(md_text, embed_base64=False)
     INDEX_OUT.write_text(build_html(web_body, default_theme="dark"), encoding="utf-8")
+    icon_hits = web_body.count('class="game-icon')
+    notable_cards = web_body.count('class="notable-card"')
     print(f"Built online page: {INDEX_OUT} ({INDEX_OUT.stat().st_size / 1024:.1f} KB)")
+    print(f"Injected {icon_hits} inline skill/support/passive icons + {notable_cards} notable passive cards.")
 
     if args.export:
         DIST_DIR.mkdir(parents=True, exist_ok=True)
