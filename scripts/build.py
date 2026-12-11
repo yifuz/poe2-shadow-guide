@@ -286,9 +286,17 @@ def render_block_lines(blines: list[str], embed_base64: bool) -> str:
     return "".join(res)
 
 
-def parse_markdown(md_text: str, embed_base64: bool) -> str:
+def clean_toc_label(title: str) -> str:
+    # Strip trailing parenthetical fluff for super crisp sidebar labels while keeping level brackets
+    t = re.sub(r'\*\*([^*]+)\*\*', r'\1', title)
+    t = re.sub(r'（照单打勾不漏点）|（最重要！）|（从高到低）|（1–52\+ 级）', '', t)
+    return t.strip()
+
+
+def parse_markdown(md_text: str, embed_base64: bool) -> tuple[str, list[tuple[int, str, str]]]:
     lines = md_text.splitlines()
     out = []
+    toc_items: list[tuple[int, str, str]] = []
     i = 0
     n = len(lines)
     section_idx = 0
@@ -340,12 +348,16 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
         if stripped.startswith("## "):
             section_idx += 1
             title = stripped[3:].strip()
-            out.append(f'<h2 id="sec-{section_idx}">{inline_md(title, embed_base64)}</h2>')
+            sec_id = f"sec-{section_idx}"
+            toc_items.append((2, sec_id, clean_toc_label(title)))
+            out.append(f'<h2 id="{sec_id}">{inline_md(title, embed_base64)}</h2>')
             i += 1
             continue
         if stripped.startswith("### "):
             title = stripped[4:].strip()
-            out.append(f'<h3 id="sub-{section_idx}-{i}">{inline_md(title, embed_base64)}</h3>')
+            sub_id = f"sub-{section_idx}-{i}"
+            toc_items.append((3, sub_id, clean_toc_label(title)))
+            out.append(f'<h3 id="{sub_id}">{inline_md(title, embed_base64)}</h3>')
             i += 1
             continue
 
@@ -433,11 +445,25 @@ def parse_markdown(md_text: str, embed_base64: bool) -> str:
             i += 1
         out.append(f'<p>{inline_md(" ".join(para), embed_base64)}</p>')
 
-    return "\n".join(out)
+    return "\n".join(out), toc_items
 
 
-def build_html(body_html: str, default_theme: str = "dark") -> str:
+def render_sidebar_toc(toc_items: list[tuple[int, str, str]]) -> str:
+    parts = ['<ul class="toc-list">']
+    for level, item_id, label in toc_items:
+        cls = "toc-h2" if level == 2 else "toc-h3"
+        parts.append(
+            f'<li class="{cls}">'
+            f'<a href="#{item_id}" data-toc-id="{item_id}" onclick="closeDrawer()">{html.escape(label)}</a>'
+            f'</li>'
+        )
+    parts.append("</ul>")
+    return "\n".join(parts)
+
+
+def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark") -> str:
     updated_at = datetime.now().strftime("%Y-%m-%d")
+    toc_html = render_sidebar_toc(toc_items)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="{default_theme}">
 <head>
@@ -513,59 +539,170 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     -webkit-font-smoothing: antialiased;
   }}
 
-  .topbar {{
+  /* Layout: Fixed Left Vertical Sidebar + Main Content */
+  .mobile-bar {{
+    display: none;
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    z-index: 60;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 16px;
-  }}
-  .topbar-inner {{
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
+    padding: 10px 14px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    flex-wrap: wrap;
   }}
-  .nav-links {{
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }}
-  .nav-links a {{
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    transition: all 0.15s;
-  }}
-  .nav-links a:hover {{
+  .mobile-title {{
+    font-size: 14px;
+    font-weight: 700;
     color: var(--accent);
-    border-color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }}
-  .theme-btn {{
+  .menu-btn, .theme-btn {{
     cursor: pointer;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    padding: 5px 12px;
-    border-radius: 6px;
+    padding: 5px 11px;
+    border-radius: 7px;
     font-size: 13px;
     font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
   }}
-  .theme-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+  .menu-btn:hover, .theme-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+
+  .page-shell {{
+    display: flex;
+    align-items: flex-start;
+    max-width: 1360px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }}
+
+  .sidebar {{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 272px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 70;
+  }}
+  .sidebar-head {{
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }}
+  .sidebar-brand {{
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+    margin-bottom: 3px;
+  }}
+  .sidebar-sub {{
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 11px;
+  }}
+  .sidebar-actions {{
+    display: flex;
+    gap: 8px;
+  }}
+  .sidebar-actions .theme-btn {{
+    flex: 1;
+    text-align: center;
+  }}
+  .toc-scroll {{
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }}
+  .toc-scroll::-webkit-scrollbar {{ width: 5px; }}
+  .toc-scroll::-webkit-scrollbar-thumb {{ background: var(--border); border-radius: 4px; }}
+  .toc-list {{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }}
+  .toc-list li {{
+    margin: 2px 0;
+  }}
+  .toc-list a {{
+    display: block;
+    text-decoration: none;
+    border-radius: 7px;
+    border-left: 3px solid transparent;
+    transition: all 0.14s ease;
+    line-height: 1.45;
+  }}
+  .toc-h2 {{
+    margin-top: 10px !important;
+  }}
+  .toc-h2:first-child {{
+    margin-top: 0 !important;
+  }}
+  .toc-h2 a {{
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 6px 10px;
+  }}
+  .toc-h3 a {{
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 4px 10px 4px 22px;
+  }}
+  .toc-list a:hover {{
+    background: var(--surface-2);
+    color: var(--accent);
+    text-decoration: none;
+  }}
+  .toc-list a.active {{
+    background: var(--callout-imp-bg);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 700;
+  }}
+  .sidebar-foot {{
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }}
+  .sidebar-foot a {{
+    color: var(--muted);
+    font-weight: 600;
+  }}
+  .sidebar-foot a:hover {{ color: var(--accent); }}
+
+  .drawer-backdrop {{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 65;
+  }}
+  .drawer-backdrop.open {{ display: block; }}
 
   .container {{
-    max-width: 1040px;
-    margin: 22px auto 60px;
-    padding: 0 18px;
+    flex: 1;
+    min-width: 0;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
   }}
 
   .hero {{
@@ -616,14 +753,14 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     border-bottom: 2px solid var(--border);
     font-size: 21px;
     color: var(--accent);
-    scroll-margin-top: 72px;
+    scroll-margin-top: 24px;
   }}
   h2:first-child {{ margin-top: 6px; }}
   h3 {{
     margin: 26px 0 10px;
     font-size: 17px;
     color: var(--accent-2);
-    scroll-margin-top: 72px;
+    scroll-margin-top: 24px;
   }}
   p {{ margin: 10px 0; }}
   ul, ol {{ margin: 8px 0 14px; padding-left: 22px; }}
@@ -961,6 +1098,24 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     box-shadow: 0 10px 40px rgba(0,0,0,0.6);
   }}
 
+  @media (max-width: 1060px) {{
+    .mobile-bar {{ display: flex; }}
+    .page-shell {{ display: block; }}
+    .sidebar {{
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 84vw;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.45);
+    }}
+    .sidebar.open {{ transform: translateX(0); }}
+    .container {{ padding: 18px 16px 56px; }}
+    h2, h3 {{ scroll-margin-top: 64px; }}
+  }}
   @media (max-width: 820px) {{
     .notable-grid {{ grid-template-columns: 1fr; }}
   }}
@@ -983,7 +1138,8 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
       font-size: 11.5px;
       line-height: 1.5;
     }}
-    .topbar, .lightbox, .footer {{ display: none !important; }}
+    .sidebar, .mobile-bar, .drawer-backdrop, .lightbox, .footer {{ display: none !important; }}
+    .page-shell {{ display: block; max-width: 100%; }}
     .container {{ max-width: 100%; margin: 0; padding: 0; }}
     .hero {{
       padding: 14px 16px;
@@ -1020,40 +1176,53 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
   }}
 </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <div class="nav-links">
-        <a href="#sec-1">一、思路</a>
-        <a href="#sec-2">二、装备通货</a>
-        <a href="#sec-3">三、分阶段连法</a>
-        <a href="#sec-4">四、天赋昇華</a>
-        <a href="#sec-5">五、永久奖励</a>
-        <a href="#sec-6">六、术语速查</a>
-      </div>
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ 切换浅色</button>
-    </div>
+<body id="top">
+  <div class="mobile-bar">
+    <button class="menu-btn" onclick="openDrawer()">☰ 目录</button>
+    <div class="mobile-title">PoE 2 · Fubgun 暗影开荒攻略</div>
+    <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 浅色</button>
   </div>
 
-  <div class="container">
-    <header class="hero">
-      <div class="hero-tags">
-        <span class="tag">Path of Exile 2 · 1.0</span>
-        <span class="tag">暗影刺客 · 潛伏者</span>
-        <span class="tag">Fubgun 开荒攻略</span>
-        <span class="tag">简中正文 · 繁中游戏术语</span>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">PoE 2 · 1.0 暗影开荒</div>
+        <div class="sidebar-sub">Fubgun 潛伏者陷阱流 · 章节目录</div>
+        <div class="sidebar-actions">
+          <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 切换浅色</button>
+        </div>
       </div>
-      <h1>Fubgun《流放之路 2》1.0 暗影开荒完整攻略</h1>
-      <p class="hero-sub">涵盖 Lv 1–52+ 全阶段技能连法（含官方技能/辅助/天赋图标）、Boss 爆发循环、16 级做装节奏、原站高清面板截图与全章节永久奖励速查</p>
-    </header>
+      <nav class="toc-scroll" aria-label="攻略目录">
+        {toc_html}
+      </nav>
+      <div class="sidebar-foot">
+        <span>同步：{updated_at}</span>
+        <a href="#top" onclick="closeDrawer()">↑ 回到顶部</a>
+      </div>
+    </aside>
 
-    <main class="content">
-      {body_html}
-    </main>
+    <div class="container">
+      <header class="hero">
+        <div class="hero-tags">
+          <span class="tag">Path of Exile 2 · 1.0</span>
+          <span class="tag">暗影刺客 · 潛伏者</span>
+          <span class="tag">Fubgun 开荒攻略</span>
+          <span class="tag">简中正文 · 繁中游戏术语</span>
+        </div>
+        <h1>Fubgun《流放之路 2》1.0 暗影开荒完整攻略</h1>
+        <p class="hero-sub">涵盖 Lv 1–52+ 全阶段技能连法（含官方技能/辅助/天赋图标）、Boss 爆发循环、16 级做装节奏、原站高清面板截图与全章节永久奖励速查</p>
+      </header>
 
-    <footer class="footer">
-      最近构建同步：{updated_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
-    </footer>
+      <main class="content">
+        {body_html}
+      </main>
+
+      <footer class="footer">
+        最近构建同步：{updated_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
+      </footer>
+    </div>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
@@ -1065,20 +1234,61 @@ def build_html(body_html: str, default_theme: str = "dark") -> str:
     document.getElementById('lightboxImg').src = img.src;
     document.getElementById('lightbox').classList.add('open');
   }}
+  function openDrawer() {{
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('drawerBackdrop').classList.add('open');
+  }}
+  function closeDrawer() {{
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('drawerBackdrop').classList.remove('open');
+  }}
   document.addEventListener('keydown', (e) => {{
-    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    if (e.key === 'Escape') {{
+      document.getElementById('lightbox').classList.remove('open');
+      closeDrawer();
+    }}
   }});
   function toggleTheme() {{
     const root = document.documentElement;
-    const btn = document.getElementById('themeBtn');
-    if (root.getAttribute('data-theme') === 'dark') {{
-      root.setAttribute('data-theme', 'light');
-      btn.textContent = '🌙 切换深色';
-    }} else {{
-      root.setAttribute('data-theme', 'dark');
-      btn.textContent = '☀️ 切换浅色';
-    }}
+    const toLight = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', toLight ? 'light' : 'dark');
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {{
+      const compact = btn.closest('.mobile-bar');
+      btn.textContent = toLight ? (compact ? '🌙 深色' : '🌙 切换深色') : (compact ? '☀️ 浅色' : '☀️ 切换浅色');
+    }});
   }}
+
+  // Scroll-spy active section highlighter
+  (function initScrollSpy() {{
+    const headings = Array.from(document.querySelectorAll('.content h2[id], .content h3[id]'));
+    const tocLinks = new Map();
+    document.querySelectorAll('.toc-list a[data-toc-id]').forEach((a) => {{
+      tocLinks.set(a.getAttribute('data-toc-id'), a);
+    }});
+    if (!headings.length) return;
+    let activeId = null;
+    function updateActive() {{
+      const offset = 110;
+      let current = headings[0].id;
+      for (const h of headings) {{
+        if (h.getBoundingClientRect().top <= offset) {{
+          current = h.id;
+        }} else {{
+          break;
+        }}
+      }}
+      if (current === activeId) return;
+      if (activeId && tocLinks.has(activeId)) tocLinks.get(activeId).classList.remove('active');
+      activeId = current;
+      const el = tocLinks.get(activeId);
+      if (el) {{
+        el.classList.add('active');
+        el.scrollIntoView({{ block: 'nearest' }});
+      }}
+    }}
+    window.addEventListener('scroll', updateActive, {{ passive: true }});
+    updateActive();
+  }})();
 </script>
 </body>
 </html>
@@ -1093,25 +1303,25 @@ def main():
     md_text = MD_PATH.read_text(encoding="utf-8")
 
     # 1. Fast online site index.html (relative image paths)
-    web_body = parse_markdown(md_text, embed_base64=False)
-    INDEX_OUT.write_text(build_html(web_body, default_theme="dark"), encoding="utf-8")
+    web_body, toc_items = parse_markdown(md_text, embed_base64=False)
+    INDEX_OUT.write_text(build_html(web_body, toc_items, default_theme="dark"), encoding="utf-8")
     icon_hits = web_body.count('class="game-icon')
     notable_cards = web_body.count('class="notable-card"')
     print(f"Built online page: {INDEX_OUT} ({INDEX_OUT.stat().st_size / 1024:.1f} KB)")
-    print(f"Injected {icon_hits} inline skill/support/passive icons + {notable_cards} notable passive cards.")
+    print(f"Generated {len(toc_items)} sidebar TOC entries, {icon_hits} inline icons, {notable_cards} notable cards.")
 
     if args.export:
         DIST_DIR.mkdir(parents=True, exist_ok=True)
-        standalone_body = parse_markdown(md_text, embed_base64=True)
+        standalone_body, standalone_toc = parse_markdown(md_text, embed_base64=True)
         standalone_html = DIST_DIR / "Fubgun_PoE2_1.0_暗影开荒攻略.html"
-        standalone_html.write_text(build_html(standalone_body, default_theme="dark"), encoding="utf-8")
+        standalone_html.write_text(build_html(standalone_body, standalone_toc, default_theme="dark"), encoding="utf-8")
         print(f"Exported standalone HTML: {standalone_html} ({standalone_html.stat().st_size / 1024:.1f} KB)")
 
         edge = next((p for p in EDGE_CANDIDATES if p.exists()), None)
         if edge:
             print_tmp = DIST_DIR / "_print_tmp.html"
             pdf_out = DIST_DIR / "Fubgun_PoE2_1.0_暗影开荒攻略.pdf"
-            print_tmp.write_text(build_html(standalone_body, default_theme="light"), encoding="utf-8")
+            print_tmp.write_text(build_html(standalone_body, standalone_toc, default_theme="light"), encoding="utf-8")
             try:
                 res = subprocess.run(
                     [
