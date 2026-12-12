@@ -41,6 +41,8 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("脆弱", "vulnerability", "skill"),
     ("風魔舞者", "wind_dancer", "skill"),
     ("飛鏢陷阱", "dart_trap", "skill"),
+    ("元素要害", "elemental_weakness", "skill"),
+    ("火焰陷阱", "fire_trap", "skill"),
     # Support Gems (longer names with tier numerals first)
     ("野性殘暴 II", "brutality_2", "support"),
     ("野性殘暴 I", "brutality_1", "support"),
@@ -52,6 +54,7 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("元素武裝 II", "elemental_armament_2", "support"),
     ("元素武裝 I", "elemental_armament_1", "support"),
     ("元素武裝", "elemental_armament_1", "support"),
+    ("元素專注", "elemental_focus", "support"),
     ("重新佈署 II", "rearm_2", "support"),
     ("重新佈署 I", "rearm_1", "support"),
     ("重新佈署", "rearm_1", "support"),
@@ -67,19 +70,56 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("神經超載", "neural_overload", "support"),
     ("亢奮", "innervate", "support"),
     ("隱匿", "conceal", "support"),
+    ("疾速攻擊 III", "rapid_attacks", "support"),
+    ("疾速攻擊 II", "rapid_attacks", "support"),
+    ("疾速攻擊", "rapid_attacks", "support"),
+    ("燐火", "wildfire", "support"),
+    ("點燃 II", "ignite_2", "support"),
+    ("連鎖 II", "chain_2", "support"),
+    ("分裂", "fork", "support"),
+    ("盛怒 III", "rage_3", "support"),
     ("和諧殘跡 II", "harmonic_remnants_2", "support"),
     ("和諧殘跡", "harmonic_remnants_2", "support"),
     ("混沌同調", "chaos_attunement", "support"),
     ("強效詛咒", "heightened_curse", "support"),
-    ("效能 II", "efficiency_2", "support"),
-    ("效能", "efficiency_2", "support"),
+    ("效率 II", "efficiency_2", "support"),
+    ("效率 I", "efficiency_2", "support"),
+    ("效率", "efficiency_2", "support"),
     ("擊退", "knockback", "support"),
     ("活躍閃電 II", "living_lightning_2", "support"),
     ("活躍閃電", "living_lightning_2", "support"),
+    # Infiltrator Ascendancy Nodes
+    ("專業規劃", "asc_expert_planning", "ascendancy"),
+    ("目標：帝王試煉迷宮", "asc_labyrinth", "ascendancy"),
+    ("目標：馬雷葛蘿的工作坊", "asc_maligaro", "ascendancy"),
+    ("宏偉劫盜", "asc_grand_heist", "ascendancy"),
     # Passive Tree Notables
     ("靈巧雙手", "nimble_hands", "passive"),
     ("弱點", "weak_points", "passive"),
-    ("震擊攻擊", "concussive_attack", "passive"),
+    ("連續攻擊", "concussive_attack", "passive"),
+    ("審慎計畫", "nimble_hands", "passive"),
+    ("眩旋橫掃", "pas_attack_aoe", "passive"),
+    ("殺手本能", "concussive_attack", "passive"),
+    ("工程謎團", "pas_speed_recovery", "passive"),
+    ("催化觸發", "pas_speed_recovery", "passive"),
+    ("專業工兵", "pas_speed_recovery", "passive"),
+    ("狂亂延伸", "pas_attack_aoe", "passive"),
+    ("組織切除", "weak_points", "passive"),
+    ("破壞裝置", "pas_trap_damage", "passive"),
+    ("巧妙構築", "pas_trap_damage", "passive"),
+    ("凋落尖刺", "weak_points", "passive"),
+    ("拷問者的快感", "weak_points", "passive"),
+    ("活體解剖", "weak_points", "passive"),
+    ("無盡苦痛", "weak_points", "passive"),
+    ("恐懼癱瘓", "pas_speed_recovery_notable", "passive"),
+    ("來自暗影", "pas_stealth", "passive"),
+    ("影行", "pas_mine_mana", "passive"),
+    ("十重打擊", "pas_attack_speed", "passive"),
+    ("如履薄冰", "pas_cold_damage", "passive"),
+    ("厚重冰霜", "pas_cold_damage", "passive"),
+    ("剝離防禦", "pas_elem_damage", "passive"),
+    ("過度曝曬", "pas_elem_damage", "passive"),
+    ("致盲打擊", "concussive_attack", "passive"),
 ]
 
 
@@ -175,9 +215,9 @@ def render_roadmap(embed_base64: bool) -> str:
     steps = [
         ("Lv 1–5", "海滩起步", ["暗影斗篷", "虛空匕首", "冰凍陷阱", "毒蛇打擊"], "潜行起手 + 冰凍/穿刺过渡"),
         ("Lv 6–14", "碎冰成型", ["冰凍陷阱", "震盪陷阱"], "冻结目标 + 震盪碎冰高爆发"),
-        ("Lv 15–30", "16 级质变", ["冰凍印記", "冰霜之捷"], "16 级做 6 词 2 孔甕陷阱"),
-        ("Lv 31–51", "闇影核爆", ["感電陷阱", "引爆"], "潜行 30 闇影引爆 +60% 增伤"),
-        ("Lv 52+", "物理大转型", ["群集陷阱", "虛無陷阱", "絕望"], "群集单体 + 虛無一键清图"),
+        ("Lv 15–30", "16 级质变", ["冰凍印記", "元素要害", "火焰陷阱"], "16 级做 6 词 2 孔甕陷阱"),
+        ("Lv 31–51", "二升核爆", ["飛鏢陷阱", "引爆"], "潜行 30 闇影引爆 + 飛鏢自動引刺"),
+        ("Lv 52+", "双路线可选", ["群集陷阱", "虛無陷阱", "震盪陷阱"], "群集穿刺流 或 震盪碎冰流"),
     ]
     cards = []
     for idx, (lvl, title, skills, desc) in enumerate(steps):
@@ -200,31 +240,39 @@ def render_roadmap(embed_base64: bool) -> str:
 
 
 def try_render_notable_cards(list_lines: list[str], embed_base64: bool) -> str | None:
-    """Detect the 3-item Notable Priority ordered list and render dedicated PoE passive cards."""
-    if len(list_lines) != 3:
+    """Detect Notable Priority or Ascendancy ordered lists and render dedicated PoE ring cards."""
+    if len(list_lines) < 3 or len(list_lines) > 4:
         return None
     parsed = []
+    kind_seen = None
     for raw in list_lines:
         m = re.match(r'^\s*(\d+)\.\s+\*\*([^*]+)\*\*（([^）]+)）：(.+)$', raw.strip())
         if not m:
             return None
         num, tc_name, en_name, desc = m.groups()
-        if tc_name not in ICON_LOOKUP or ICON_LOOKUP[tc_name][1] != "passive":
+        if tc_name not in ICON_LOOKUP:
+            return None
+        k = ICON_LOOKUP[tc_name][1]
+        if k not in ("passive", "ascendancy"):
+            return None
+        if kind_seen is None:
+            kind_seen = k
+        elif kind_seen != k:
             return None
         parsed.append((num, tc_name, en_name, desc))
 
-    cards = ['<div class="notable-grid">']
+    grid_cls = "notable-grid asc-grid" if kind_seen == "ascendancy" else "notable-grid"
+    card_cls = "notable-card asc-card" if kind_seen == "ascendancy" else "notable-card"
+    cards = [f'<div class="{grid_cls}">']
     for num, tc_name, en_name, desc in parsed:
         img_src = resolve_img_src(ICON_LOOKUP[tc_name][0], embed_base64)
-        # Render backticked stats as clean stat lines
-        stat_parts = [s.strip().strip("`") for s in desc.split("；") if s.strip()]
-        # Split comma-separated backticks cleanly if present
+        stat_parts = [s.strip() for s in desc.split("；") if s.strip()]
         stats_html = "".join(
             f'<div class="notable-stat">{inline_md(part, embed_base64)}</div>'
             for part in stat_parts
         )
         cards.append(
-            f'<div class="notable-card">'
+            f'<div class="{card_cls}">'
             f'  <div class="notable-icon-ring">'
             f'    <span class="notable-rank">{num}</span>'
             f'    <img src="{img_src}" alt="{html.escape(tc_name)}" loading="lazy">'
@@ -324,6 +372,26 @@ def parse_markdown(md_text: str, embed_base64: bool) -> tuple[str, list[tuple[in
             out.append(render_roadmap(embed_base64))
             continue
 
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            i += 1
+            code_lines = []
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            i += 1
+            code_txt = "\n".join(code_lines)
+            out.append(
+                f'<div class="code-box">'
+                f'  <div class="code-box-head">'
+                f'    <span>{html.escape(lang.upper() if lang else "CODE")}</span>'
+                f'    <button type="button" class="copy-btn" onclick="copyCode(this)">📋 一键复制</button>'
+                f'  </div>'
+                f'  <pre><code>{html.escape(code_txt)}</code></pre>'
+                f'</div>'
+            )
+            continue
+
         if stripped.startswith("````carousel"):
             i += 1
             imgs = []
@@ -358,6 +426,11 @@ def parse_markdown(md_text: str, embed_base64: bool) -> tuple[str, list[tuple[in
             sub_id = f"sub-{section_idx}-{i}"
             toc_items.append((3, sub_id, clean_toc_label(title)))
             out.append(f'<h3 id="{sub_id}">{inline_md(title, embed_base64)}</h3>')
+            i += 1
+            continue
+        if stripped.startswith("#### "):
+            title = stripped[5:].strip()
+            out.append(f'<h4 id="sub4-{section_idx}-{i}">{inline_md(title, embed_base64)}</h4>')
             i += 1
             continue
 
@@ -761,6 +834,77 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
     font-size: 17px;
     color: var(--accent-2);
     scroll-margin-top: 24px;
+  }}
+  h4 {{
+    margin: 20px 0 8px;
+    font-size: 15px;
+    color: var(--accent);
+  }}
+  .code-box {{
+    margin: 12px 0 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    break-inside: avoid;
+  }}
+  .code-box-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--table-head);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }}
+  .copy-btn {{
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }}
+  .copy-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
+  .code-box pre {{
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: var(--strong);
+  }}
+  .chip-ascendancy {{
+    background: rgba(192, 132, 252, 0.12);
+    border-color: rgba(192, 132, 252, 0.42);
+  }}
+  .icon-ascendancy {{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #c084fc;
+    padding: 1px;
+  }}
+  .asc-grid {{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }}
+  .asc-card {{
+    border-top-color: #c084fc;
+  }}
+  .asc-card .notable-icon-ring {{
+    border-color: #c084fc;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.30);
+  }}
+  .asc-card .notable-rank {{
+    background: #c084fc;
+    color: #111318;
   }}
   p {{ margin: 10px 0; }}
   ul, ol {{ margin: 8px 0 14px; padding-left: 22px; }}
@@ -1233,6 +1377,14 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
   function openLightbox(img) {{
     document.getElementById('lightboxImg').src = img.src;
     document.getElementById('lightbox').classList.add('open');
+  }}
+  function copyCode(btn) {{
+    const code = btn.closest('.code-box').querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(() => {{
+      const prev = btn.textContent;
+      btn.textContent = '✅ 已复制';
+      setTimeout(() => btn.textContent = prev, 1600);
+    }});
   }}
   function openDrawer() {{
     document.getElementById('sidebar').classList.add('open');
