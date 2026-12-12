@@ -334,10 +334,39 @@ def render_block_lines(blines: list[str], embed_base64: bool) -> str:
     return "".join(res)
 
 
+TOC_SHORT_MAP = {
+    "一、开荒核心思路与快捷工具": "一、思路与工具",
+    "1. 商店正则（Vendor Regex，一键复制）": "商店正则",
+    "二、装备、武器、药剂与通货规划": "二、装备与通货",
+    "1. 关键武器升级节点（最重要！）": "武器升级节点",
+    "2. 各部位词缀优先级与参考底材": "词缀与底材",
+    "3. 符文、抗性与拆解/卖店建议": "符文与拆解",
+    "三、分阶段技能连法与实战手法（6 个完整阶段）": "三、分阶段技能",
+    "阶段 1：1–5 级（海滩起步 → 第一章前期）": "1–5 级 · 起步",
+    "阶段 2：6–14 级（解锁震盪陷阱，进入碎冰爆发期）": "6–14 级 · 震盪碎冰",
+    "阶段 3：15–30 级（16 级换甕陷阱 + 补元素要害 / 冰凍印記 / 火焰陷阱）": "15–30 级 · 16级甕陷阱",
+    "阶段 4：31–51 级（二升飛鏢陷阱联动 + 闇影引爆核爆）": "31–51 级 · 引爆联动",
+    "阶段 5A：52+ 级 · 群集陷阱流（Cluster，物理穿刺感电转型）": "52+ · 群集陷阱流",
+    "阶段 5B：52+ 级 · 震盪陷阱流（Concussive，碎冰引爆备选路线）": "52+ · 震盪陷阱流",
+    "四、潛伏者昇華顺序与全阶段天赋树": "四、昇華与天赋",
+    "1. 潛伏者（Infiltrator）昇華点法顺序": "昇華点",
+    "2. 属性点分配原则": "属性点",
+    "3. 全阶段天赋树走线图与核心显著天赋": "天赋树走线",
+    "五、全章节剧情永久奖励速查表（照单打勾不漏点）": "五、永久奖励",
+    "1. 必选分支奖励（Choices）": "分支选择",
+    "2. 额外武器组天赋点（+2 点 / 处）": "额外天赋点",
+    "3. 永久抗性、精魂、血量与功能解锁": "抗性与精魂",
+    "六、附录：游戏内繁中 / 英文术语速查表": "六、术语速查",
+}
+
+
 def clean_toc_label(title: str) -> str:
-    # Strip trailing parenthetical fluff for super crisp sidebar labels while keeping level brackets
-    t = re.sub(r'\*\*([^*]+)\*\*', r'\1', title)
-    t = re.sub(r'（照单打勾不漏点）|（最重要！）|（从高到低）|（1–52\+ 级）', '', t)
+    raw = re.sub(r'\*\*([^*]+)\*\*', r'\1', title).strip()
+    if raw in TOC_SHORT_MAP:
+        return TOC_SHORT_MAP[raw]
+    # Fallback for any future newly added sections: strip parentheticals & leading numbers
+    t = re.sub(r'（[^）]*）|\([^)]*\)', '', raw)
+    t = re.sub(r'^\d+\.\s*', '', t)
     return t.strip()
 
 
