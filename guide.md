@@ -1,22 +1,24 @@
 # Fubgun《流放之路 2》1.0 暗影开荒完整攻略（简中正文 · 繁中游戏术语）
 
 > [!IMPORTANT]
-> **版本与最新同步说明（同步日期：2026-12-12）**
+> **版本与最新同步说明（同步日期：2026-12-14）**
 > - **适用版本**：*Path of Exile 2* 1.0（Conquerors of Wraeclast）
 > - **职业 / 昇華**：**暗影刺客**（Shadow） → **潛伏者**（Infiltrator）
-> - **原帖来源**：[Fubgun Mobalytics 暗影开荒攻略](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide)（2026-12-12 已全面补全完整天赋树、昇華点法、开荒过滤与商店正则，全部占位符已移除）
-> - **终局转型直达**：[Fubgun Shadow Endgame Build Guide](https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide)（剧情通关后直接切换）
+> - **原帖来源**：[Fubgun Mobalytics 暗影开荒攻略](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide)（原帖更新于 2026-12-12）
+> - **角色**：FubgunShadow（92 **潛伏者** / Infiltrator）
+> - **视频**：[Fubgun 陷阱开荒视频](https://www.youtube.com/watch?v=B0ZDPKvdfjo)
+> - **终局转型直达**：[本站 Fubgun 终局构筑](endgame.html) · [Mobalytics 原帖](https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide)。剧情通关且取得 6 点昇華、点出 **目標：馬雷葛蘿的工作坊**（Target: Maligaro's Workshop）后直接转型。
 > - **开荒过滤器（点击 Follow 订阅）**：[Fubgun 1.0 Leveling Filter](https://www.pathofexile.com/item-filter/LNrnWKcB)
 
 ---
 
 ## 一、开荒核心思路与快捷工具
 
-Fubgun 在 1.0 版本明确建议：**暗影开荒不要直接拿匕首硬砍，优先走「陷阱流」平推剧情**；52 级后提供两条完整路线任选——偏物理穿刺感电的 **群集陷阱**（Cluster）流，或延续碎冰引爆手感的 **震盪陷阱**（Concussive）流，通完剧情后再切换上面的终局构筑。
+Fubgun 建议暗影优先用陷阱开荒。先用 **冰凍陷阱**（Freezing Trap）制造冻结窗口，再用 **震盪陷阱**（Concussive Trap）打碎冰爆发。52 级后延续这套连招，直到通关并满足终局昇華门槛。
 
 ```mermaid
 flowchart LR
-    A["Lv 1–5"] --> B["Lv 6–14"] --> C["Lv 15–30"] --> D["Lv 31–51"] --> E["Lv 52+ 双路线"]
+    A["Lv 1–5"] --> B["Lv 6–14"] --> C["Lv 15–30"] --> D["Lv 31–51"] --> E["Lv 52+ 震盪陷阱"]
 ```
 
 > [!TIP]
@@ -69,7 +71,7 @@ flowchart LR
 
 ---
 
-## 三、分阶段技能连法与实战手法（6 个完整阶段）
+## 三、分阶段技能连法与实战手法（5 个阶段）
 
 ---
 
@@ -173,43 +175,17 @@ flowchart LR
 
 ---
 
-### 阶段 5A：52+ 级 · 群集陷阱流（Cluster，物理穿刺感电转型）
+### 阶段 5：52+ 级（震盪陷阱流）
 
-- **辅助宝石属性需求**：力量 30 ｜ 敏捷 60 ｜ 智慧 40 ｜ **精魂预算**：60
-- **三升方向**：**目標：馬雷葛蘿的工作坊**（Target: Maligaro's Workshop）
-- **定位**：52 级解锁 **群集陷阱** 后转为高上限物理穿刺 + 感电 + 混沌毒爆体系，彻底替代 **震盪陷阱**。
-
-| 主技能（繁中 / 英文） | 辅助宝石连接（括号为全局顺序） | 本阶段职责 |
-| :--- | :--- | :--- |
-| **群集陷阱**（Cluster Trap） | **範圍擴大 II**（Magnified Area II）`①` + **野性殘暴 II**（Brutality II）`②` + **審慎**（Deliberation）`③` + **重新佈署 II**（Rearm II）`④` | **主力单体（Boss & 金怪）**：单发砸出 15+ 层高倍率穿刺 |
-| **冰凍陷阱**（Freezing Trap） | **重新佈署 II**（Rearm II）`⑤` + **霜咬 II**（Ice Bite II）`⑲` + **元素武裝 II**（Elemental Armament II）`⑳` | 触发 **霜咬 II** 增益 + 引出穿刺 |
-| **虛無陷阱**（Null Trap） | **混沌同調**（Chaos Attunement）`⑥` + **重新佈署 II**（Rearm II）`⑦` + **範圍擴大 II**（Magnified Area II）`⑧` | **一键清普通怪群**（不用于打 Boss） |
-| **感電陷阱**（Electrocution Trap） | **神經超載**（Neural Overload）`⑨` + **亢奮**（Innervate）`⑩` + **重新佈署 II**（Rearm II）`⑪` | 使所有穿刺带电大幅增伤；**丢完 1 个 群集陷阱 后必紧接它** |
-| **暗影斗篷**（Shroud） | **隱匿**（Conceal）`⑫` + **疾速攻擊 III**（Rapid Attacks III）`㉒` + **盛怒 III**（Rage III）`㉓` | 位移 + 返还冷却 + 叠闇影与盛怒 |
-| **拾荒者護板**（Scrap Collector）`精魂 30` | **和諧殘跡 II**（Harmonic Remnants II）`⑬` | 续航补充能 |
-| **絕望**（Despair） | **強效詛咒**（Heightened Curse）`⑭` + **效率 II**（Efficiency II）`⑮` | **三升后**核心增伤诅咒；**三升之前先用 脆弱（Vulnerability）** |
-| **彈片陷阱**（Shrapnel Trap） | **野性殘暴 II**（Brutality II）`⑯` + **集中範圍**（Concentrated Area）`⑰` + **重新佈署 II**（Rearm II）`⑱` | 开战预铺穿刺 |
-| **風魔舞者**（Wind Dancer）`精魂 30` | **擊退**（Knockback）`㉑` | 后期防御向精魂光环 |
-| **飛鏢陷阱**（Dart Traps）*（二升赠送）* | **活躍閃電 II**（Living Lightning II）`㉔` + **分裂**（Fork）`㉕` + **連鎖 II**（Chain II）`㉖` | 丢陷阱时自动触发，生成连锁闪电全自动引出满身带电穿刺！ |
-
-**52+ 群集流实战循环**：
-- **普通怪群**：单丢 **虛無陷阱** 一键清屏；遇到金怪用 **1× 群集陷阱** → **1× 感電陷阱** 秒杀。
-- **Boss 标准爆发连招**：
-  > 预铺 **4× 彈片陷阱** → **群集陷阱** → 挂 **絕望**（三升前用 **脆弱**）→ **感電陷阱** → **群集陷阱** → **感電陷阱** *(视情况穿插 1 个 **冰凍陷阱**)*。
-
----
-
-### 阶段 5B：52+ 级 · 震盪陷阱流（Concussive，碎冰引爆备选路线）
-
-- **辅助宝石属性需求**：力量 35 ｜ 敏捷 20 ｜ 智慧 50 ｜ **精魂预算**：60
+- **辅助宝石属性需求**：力量 35 ｜ 敏捷 25 ｜ 智慧 65 ｜ **精魂预算**：60
 - **三升方向**：**宏偉劫盜**（The Grand Heist）→ 选择 **卡迪根的巨作**（Cadigan's Masterwork）
-- **定位**：12/12 新增的备选 52+ 路线！如果你更习惯 31–51 级的**冰冻 + 震盪碎冰 + 闇影引爆**手感，可以直接一路玩到进异界，并把 24/24 双武器组天赋全拉满。
+- **定位**：延续冻结、碎冰与 **闇影** 引爆。武器组 1 点满陷阱输出，武器组 2 点满曝晒与潜行相关天赋。群怪可补 **虛無陷阱**，Boss 继续按冻结窗口爆发。
 
 | 主技能（繁中 / 英文） | 绑定武器组 | 辅助宝石连接（括号为全局顺序） |
 | :--- | :--- | :--- |
 | **彈片陷阱**（Shrapnel Trap） | 武器组 1 | **野性殘暴 II**（Brutality II）`①` + **重新佈署 I**（Rearm I）`②` + **集中範圍**（Concentrated Area）`③` |
 | **冰凍陷阱**（Freezing Trap） | 武器组 1 | **霜咬 II**（Ice Bite II）`④` + **元素武裝 II**（Elemental Armament II）`⑤` + **深度冰凍**（Deep Freeze）`⑥` |
-| **震盪陷阱**（Concussive Trap） | 武器组 1 | **集中範圍**（Concentrated Area）`⑦` + **元素武裝 II**（Elemental Armament II）`⑧` + **元素專注**（Elemental Focus）`㉑` |
+| **震盪陷阱**（Concussive Trap） | 武器组 1 | **集中範圍**（Concentrated Area）`⑦` + **元素武裝 II**（Elemental Armament II）`⑧` + **元素專注**（Elemental Focus）`㉑` + **冰冷同調**（Cold Attunement）`㉒` |
 | **寒霜爆**（Frost Bomb） | **武器组 2** | **強力曝曬**（Potent Exposure）`⑨` |
 | **冰凍印記**（Freezing Mark） | 武器组 1 | **延長持續時間 I**（Prolonged Duration I）`⑩` + **永恆印記**（Eternal Mark）`⑪` |
 | **暗影斗篷**（Shroud） | **武器组 2** | **隱匿**（Conceal）`⑫` |
@@ -217,10 +193,10 @@ flowchart LR
 | **拾荒者護板**（Scrap Collector）`精魂 30` | 常驻 | **和諧殘跡 II**（Harmonic Remnants II）`⑮` |
 | **元素要害**（Elemental Weakness） | 武器组 1 | **效率 I**（Efficiency I）`⑯` + **延長持續時間 I**（Prolonged Duration I）`⑰` |
 | **飛鏢陷阱**（Dart Traps）*（二升赠送）* | 自动触发 | **活躍閃電 II**（Living Lightning II）`⑱` + **連鎖 II**（Chain II）`⑲` + **分裂**（Fork）`⑳` |
-| **引爆**（Detonate） | 武器组 1 | 暂无 |
+| **虛無陷阱**（Null Trap） | 武器组 1 | **混沌同調**（Chaos Attunement）`㉓` + **範圍擴大 II**（Magnified Area II）`㉔` + **重新佈署 II**（Rearm II）`㉕` |
 
 **52+ 震盪流 Boss 爆发连招**：
-> 预铺 **4× 彈片陷阱** → 预放 **寒霜爆**（切武器组 2 吃高曝晒天赋）→ 挂 **冰凍印記** → 挂 **元素要害** → 丢 **2× 冰凍陷阱** → Boss 冻住后：**暗影斗篷**（进潜行叠 30 闇影）→ 连丢 **4× 震盪陷阱** → 按 **引爆**（Detonate）一键核爆！
+> 预铺 **4× 彈片陷阱** → 预放 **寒霜爆**（切武器组 2 吃高曝晒天赋）→ 挂 **冰凍印記** → 挂 **元素要害** → 丢 **2× 冰凍陷阱** → Boss 冻住后：**暗影斗篷**（进潜行叠 30 闇影）→ 连丢 **4× 震盪陷阱** → 按内建的 **引爆**（Detonate）同时触发已铺好的陷阱。
 
 ---
 
@@ -228,12 +204,13 @@ flowchart LR
 
 ### 1. 潛伏者（Infiltrator）昇華点法顺序
 
-前两升两条路线完全一致，**第三升按你的 52+ 路线二选一**：
+开荒按 52+ 震盪配置点前三升。原帖前期段落仍提到 **目標：馬雷葛蘿的工作坊**（Target: Maligaro's Workshop），52+ 实际配置的第三升是 **宏偉劫盜**（The Grand Heist）。
 
 1. **專業規劃**（Expert Planning）：`非立即生效的冷卻技能冷卻使用次數 +1`；`冷卻回復速度提高 30%`（**一升必点**，手感质变，点完即可扔掉 **虛空匕首**）
 2. **目標：帝王試煉迷宮**（Target: The Lord's Labyrinth）：`當你的危害（陷阱）引爆時觸發飛鏢陷阱`；`賦予技能：飛鏢陷阱`（**二升必点**，连上 **活躍閃電 II** 全自动引出穿刺）
-3. **目標：馬雷葛蘿的工作坊**（Target: Maligaro's Workshop）：`你施加的穿刺轉化為靈體穿刺`；`引出穿刺造成的混沌範圍傷害會施加神經毒素`（**52+ 群集陷阱流三升**，点完把 **脆弱** 换成 **絕望**）
-4. **宏偉劫盜**（The Grand Heist）：`賦予二選一技能（可隨時切換）：伊澤洛的原型 / 卡迪根的巨作`（**52+ 震盪陷阱流三升**，攻略选择 **卡迪根的巨作** / Cadigan's Masterwork）
+3. **宏偉劫盜**（The Grand Heist）：选择 **卡迪根的巨作**（Cadigan's Masterwork），完成 52+ 震盪配置。
+
+剧情通关并拿到 6 点昇華后，转型时将第三升换成 **目標：馬雷葛蘿的工作坊**，再按[本站 Fubgun 终局构筑](endgame.html)重配技能与天赋。
 
 ### 2. 属性点分配原则
 
@@ -244,41 +221,38 @@ flowchart LR
 ### 3. 全阶段天赋树走线图与核心显著天赋
 
 > [!NOTE]
-> 以下 5 张均为 12 月 12 日最新完整版天赋树截图（中心盘同时高亮了当前阶段的昇華点），**点击任意图片均可全屏放大查看连线细节**。双武器组天赋（Set 1 / Set 2）从 **15–30 级**开始启用。
+> 以下是 12 月 14 日同步的五阶段天赋树截图。点击图片可放大查看连线。双武器组天赋（Set 1 / Set 2）从 **15–30 级**开始启用。
 
-#### 3.1 前期起步（Lv 1–14，7 → 16 点）
+#### 3.1 前期起步（Lv 1–5，主干 7 点）
 
-- **1–5 级优先**：**靈巧雙手**（Nimble Hands）→ **弱點**（Weak Points）
-- **6–14 级补点**：**連續攻擊**（Concussive Attack）→ **審慎計畫**（Careful Planning）
+- **靈巧雙手**（Nimble Hands）→ **弱點**（Weak Points）。截图中的一升节点可在取得昇華点后补上。
 
 ![Lv 1–5 起步天赋与一升中心盘](images/tree_01_lvl_1_5.png)
 
-#### 3.2 中期发力（Lv 15–30，主干 38 点 + 武器组 1：6 点 / 武器组 2：4 点）
+#### 3.2 碎冰成型（Lv 6–14，主干 16 点）
+
+- 接着补 **連續攻擊**（Concussive Attack）和 **審慎計畫**（Careful Planning），兼顾攻击伤害、技能速度与冷却恢复。
+
+![Lv 6–14 碎冰成型天赋树](images/tree_02_lvl_6_14.png)
+
+#### 3.3 中期发力（Lv 15–30，主干 38 点 + 武器组 1：6 点 / 武器组 2：4 点）
 
 - **主干核心顺序**：**靈巧雙手** → **弱點** → **審慎計畫** → **殺手本能**（Killer Instinct）→ **工程謎團**（Engineering Enigma，陷阱充能 +1）→ **專業工兵**（Specialty Sapper，冻结/触电可额外消耗 1 次）→ **催化觸發**（Catalytic Trigger）
 - **武器组 1（陷阱输出）**：**恐懼癱瘓**（Paralysed in Fear）、**連續攻擊**（Concussive Attack）
 - **武器组 2（匕首潜行）**：**來自暗影**（From the Shadows）、**影行**（Shadewalk）
 
-![Lv 15–30 完整天赋树与双武器组分支](images/tree_02_lvl_15_30.png)
+![Lv 15–30 完整天赋树与双武器组分支](images/tree_03_lvl_15_30.png)
 
-#### 3.3 中后期成型（Lv 31–51，主干 61 点 + 武器组 1/2 + 4 点昇華）
+#### 3.4 中后期成型（Lv 31–51，主干 61 点 + 武器组 1/2 + 4 点昇華）
 
 - **新增主干核心**：**眩旋橫掃**（Dizzying Sweep）、**破壞裝置**（Devastating Devices，破潜行触发陷阱超高重新武装几率）、**巧妙構築**（Clever Construction，陷阱技能等级 +1 & 陷阱上限 +1）、**狂亂延伸**（Frantic Reach）、**凋落尖刺**（Blighted Barbs）
 - **武器组 1**：**連續攻擊**、**恐懼癱瘓** ｜ **武器组 2**：**來自暗影**、**影行**
 
-![Lv 31–51 完整天赋树与二升中心盘](images/tree_03_lvl_31_51.png)
+![Lv 31–51 完整天赋树与二升中心盘](images/tree_04_lvl_31_51.png)
 
-#### 3.4 后期分支 A：Lv 52+ 群集陷阱流（主干 76 点 + 双武器组 + 4 点昇華）
+#### 3.5 后期成型：Lv 52+ 震盪陷阱流（主干 89 点 + 武器组 1/2 全满 24 点 + 6 点昇華）
 
-在 31–51 级基础上，向右侧深度补齐**穿刺上限与穿刺倍率大点**：
-- **新增核心**：**組織切除**（Necrosectomy）、**拷問者的快感**（Torturer's Thrill）、**活體解剖**（Vivisection，目标最大穿刺 +5）、**無盡苦痛**（Lasting Anguish，额外引出穿刺）
-- **武器组 1**：**恐懼癱瘓**、**連續攻擊** ｜ **武器组 2**：**來自暗影**、**影行**
-
-![Lv 52+ 群集陷阱流完整天赋树](images/tree_04_lvl_52_cluster.png)
-
-#### 3.5 后期分支 B：Lv 52+ 震盪陷阱流（主干 89 点 + 武器组 1/2 全满 24 点 + 6 点昇華）
-
-舍弃穿刺右侧集群，全力往上方拉满**冰冻增伤、无视冰抗与强效曝晒集群**：
+向上补齐冻结增伤、冰抗处理与曝晒效果。
 - **新增核心**：**十重打擊**（Tenfold Attacks）、**如履薄冰**（Thin Ice，对冰冻敌人击中伤害 +50%）、**厚重冰霜**（Heavy Frost，击中无视冰冻敌人非负元素抗性）、**剝離防禦**（Stripped Defences，曝晒额外降抗 5%）、**過度曝曬**（Overexposure，曝晒效果 +40%）、**致盲打擊**（Blinding Strike）
 
 ![Lv 52+ 震盪陷阱流完整天赋树与三升中心盘](images/tree_05_lvl_52_concussive.png)
@@ -311,8 +285,16 @@ flowchart LR
 | **第二章** | **戴斯哈**（Deshar）— 拾取 **遺書**（Final Letter）回城交付 | +2 武器套裝天賦點 |
 | **第三章** | **叢林遺跡**（Jungle Ruins）— 擊殺 **神威銀拳**（Mighty Silverfist） | +2 武器套裝天賦點 |
 | **第三章** | **阿戈拉**（Aggorat）— 獻祭 **犧牲之心**（Blood Sacrifice） | +2 武器套裝天賦點 |
-| **第四章** | **旅途終點**（Journey's End）— 擊殺 **哈特林船長**（Captain Hartlin） | +2 武器套裝天賦點 + 13 級技能寶石 |
+| **第四章** | **旅程之末**（Journey's End）— 击杀 **哈特林統帥**（Captain Hartlin） | +2 武器套裝天賦點，另有 13 级技能宝石与 **譫妄**（Delirium）掉落 |
 | **第四章** | **亡者之殿**（Halls of the Dead）— 擊殺 **白之亞瑪**（Yama The White） | +2 武器套裝天賦點 |
+| **第五章** | **逸樂之窟**（Den of Pleasure）— Theater of Flesh〔繁中待核〕 | +2 武器套裝天賦點 |
+| **第五章** | **衛士角鬥場**（The Grand Arena）— **特拉特斯獨眼巨人．薩克斯**（Thrax, Cyclops of Trarthus） | +2 武器套裝天賦點 |
+| **第六章** | **歐莉雅娜之夢**（Oriana's Dream）— Church of the Fractured〔繁中待核〕 | +2 武器套裝天賦點 |
+
+下表保留仓库原有间章清单。按当前角色的任务记录补漏，第五、六章与间章的条目请分别核对。
+
+| 章节 | 地图与目标（繁中 / 英文） | 奖励 |
+| :--- | :--- | :--- |
 | **間章** | **狼堡**（Wolvenhold）— 擊殺 **歐斯溫**（Oswin, the Dread Warden） | +2 武器套裝天賦點 |
 | **間章** | **卡里交匯道**（The Khari Crossing）— 擊殺 **艾克提與艾能德**（Akthi and Anundr） | +2 武器套裝天賦點 |
 | **間章** | **狂嗥洞穴**（Howling Caves）— 擊殺 **怪異雪獸**（The Abominable Yeti） | +2 武器套裝天賦點 |
@@ -343,14 +325,14 @@ flowchart LR
 | 职业 / 昇華 | **暗影刺客** / **潛伏者** | Shadow / Infiltrator |
 | 潛伏者昇華 | **專業規劃** / **目標：帝王試煉迷宮** / **目標：馬雷葛蘿的工作坊** / **宏偉劫盜** | Expert Planning / Target: The Lord's Labyrinth / Target: Maligaro's Workshop / The Grand Heist |
 | 主动技能 | **暗影斗篷** / **引爆** / **冰凍陷阱** / **震盪陷阱** | Shroud / Detonate / Freezing Trap / Concussive Trap |
-| 主动技能 | **彈片陷阱** / **感電陷阱** / **群集陷阱** / **虛無陷阱** | Shrapnel Trap / Electrocution Trap / Cluster Trap / Null Trap |
+| 主动技能 | **彈片陷阱** / **虛無陷阱** | Shrapnel Trap / Null Trap |
 | 主动技能 | **火焰陷阱** / **飛鏢陷阱** / **毒蛇打擊** / **虛空匕首** | Fire Trap / Dart Traps / Viper Strike / Ethereal Knives |
-| 诅咒 / 印记 / 辅助法术 | **寒霜爆** / **閃電風暴** / **冰凍印記** / **元素要害** / **絕望** / **脆弱** | Frost Bomb / Thunderstorm / Freezing Mark / Elemental Weakness / Despair / Vulnerability |
-| 精魂增益 | **冰霜之捷** / **拾荒者護板** / **風魔舞者** | Herald of Ice / Scrap Collector / Wind Dancer |
-| 辅助宝石 | **野性殘暴** / **霜咬** / **集中範圍** / **元素武裝** / **元素專注** | Brutality / Ice Bite / Concentrated Area / Elemental Armament / Elemental Focus |
-| 辅助宝石 | **重新佈署** / **範圍擴大** / **審慎** / **強力曝曬** / **延長持續時間** | Rearm / Magnified Area / Deliberation / Potent Exposure / Prolonged Duration |
-| 辅助宝石 | **深度冰凍** / **永恆印記** / **神經超載** / **亢奮** / **隱匿** | Deep Freeze / Eternal Mark / Neural Overload / Innervate / Conceal |
-| 辅助宝石 | **疾速攻擊** / **燐火** / **點燃 II** / **盛怒 III** / **連鎖 II** / **分裂** | Rapid Attacks / Wildfire / Ignite II / Rage III / Chain II / Fork |
-| 辅助宝石 | **和諧殘跡** / **混沌同調** / **強效詛咒** / **效率** / **擊退** / **活躍閃電** | Harmonic Remnants / Chaos Attunement / Heightened Curse / Efficiency / Knockback / Living Lightning |
+| 诅咒 / 印记 / 辅助法术 | **寒霜爆** / **閃電風暴** / **冰凍印記** / **元素要害** | Frost Bomb / Thunderstorm / Freezing Mark / Elemental Weakness |
+| 精魂增益 | **冰霜之捷** / **拾荒者護板** | Herald of Ice / Scrap Collector |
+| 辅助宝石 | **野性殘暴** / **霜咬** / **集中範圍** / **元素武裝** / **元素專注** / **冰冷同調** | Brutality / Ice Bite / Concentrated Area / Elemental Armament / Elemental Focus / Cold Attunement |
+| 辅助宝石 | **重新佈署** / **範圍擴大** / **強力曝曬** / **延長持續時間** | Rearm / Magnified Area / Potent Exposure / Prolonged Duration |
+| 辅助宝石 | **深度冰凍** / **永恆印記** / **隱匿** | Deep Freeze / Eternal Mark / Conceal |
+| 辅助宝石 | **疾速攻擊** / **燐火** / **點燃 II** / **連鎖 II** / **分裂** | Rapid Attacks / Wildfire / Ignite II / Chain II / Fork |
+| 辅助宝石 | **和諧殘跡** / **混沌同調** / **強效詛咒** / **效率** / **活躍閃電** | Harmonic Remnants / Chaos Attunement / Heightened Curse / Efficiency / Living Lightning |
 | 核心武器底材 | **黏土陷阱** / **猛夾陷阱** / **甕陷阱** / **巫婆小刀** | Clay Trap / Clamping Trap / Urn Trap / Crone Knife |
 | 通货 / 符文 | **巧匠石** / **磨刀石** / **鍛鐵符文** / **解凍護符** | Artificer's Orb / Blacksmith's Whetstone / Iron Rune / Thawing Charm |

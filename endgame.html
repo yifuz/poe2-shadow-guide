@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fubgun《流放之路 2》1.0 暗影终局陷阱攻略</title>
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #181c24;
+    --surface-2: #202633;
+    --border: #2c3445;
+    --text: #e6e9ef;
+    --muted: #9aa4b8;
+    --accent: #a6d7bb;
+    --accent-2: #7cc4fa;
+    --strong: #c5ebd7;
+    --chip-skill-bg: rgba(224, 179, 106, 0.10);
+    --chip-skill-bd: rgba(224, 179, 106, 0.35);
+    --chip-support-bg: rgba(124, 196, 250, 0.09);
+    --chip-support-bd: rgba(124, 196, 250, 0.30);
+    --chip-passive-bg: rgba(245, 194, 87, 0.13);
+    --chip-passive-bd: rgba(245, 194, 87, 0.45);
+    --table-head: #222938;
+    --table-stripe: rgba(255,255,255,0.025);
+    --callout-imp-bg: rgba(224, 179, 106, 0.10);
+    --callout-imp-bd: #e0b36a;
+    --callout-tip-bg: rgba(74, 222, 128, 0.09);
+    --callout-tip-bd: #4ade80;
+    --callout-note-bg: rgba(96, 165, 250, 0.10);
+    --callout-note-bd: #60a5fa;
+    --callout-warn-bg: rgba(251, 146, 60, 0.11);
+    --callout-warn-bd: #fb923c;
+    --callout-danger-bg: rgba(248, 113, 113, 0.12);
+    --callout-danger-bd: #f87171;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f1f3f7;
+    --border: #dde2ec;
+    --text: #1f2430;
+    --muted: #5a6478;
+    --accent: #9a5b13;
+    --accent-2: #1d5fa8;
+    --strong: #873e09;
+    --chip-skill-bg: #fdf6ea;
+    --chip-skill-bd: #e2c28b;
+    --chip-support-bg: #eef5fc;
+    --chip-support-bd: #b7d3ef;
+    --chip-passive-bg: #fef7e0;
+    --chip-passive-bd: #dfc06c;
+    --table-head: #eef1f6;
+    --table-stripe: #fafbfd;
+    --callout-imp-bg: #fff8eb;
+    --callout-imp-bd: #c9821e;
+    --callout-tip-bg: #eefbf2;
+    --callout-tip-bd: #1f8a4c;
+    --callout-note-bg: #eff6ff;
+    --callout-note-bd: #2563eb;
+    --callout-warn-bg: #fff4ed;
+    --callout-warn-bd: #d95d16;
+    --callout-danger-bg: #fff2f2;
+    --callout-danger-bd: #b91c1c;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    line-height: 1.72;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout: Fixed Left Vertical Sidebar + Main Content */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mobile-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .menu-btn, .theme-btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .menu-btn:hover, .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .page-shell {
+    display: flex;
+    align-items: flex-start;
+    max-width: 1360px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 272px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 70;
+  }
+  .sidebar-head {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+    margin-bottom: 3px;
+  }
+  .sidebar-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 11px;
+  }
+  .sidebar-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .sidebar-actions .theme-btn {
+    flex: 1;
+    text-align: center;
+  }
+  .toc-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .toc-scroll::-webkit-scrollbar { width: 5px; }
+  .toc-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-list li {
+    margin: 2px 0;
+  }
+  .toc-list a {
+    display: block;
+    text-decoration: none;
+    border-radius: 7px;
+    border-left: 3px solid transparent;
+    transition: all 0.14s ease;
+    line-height: 1.45;
+  }
+  .toc-h2 {
+    margin-top: 10px !important;
+  }
+  .toc-h2:first-child {
+    margin-top: 0 !important;
+  }
+  .toc-h2 a {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 6px 10px;
+  }
+  .toc-h3 a {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 4px 10px 4px 22px;
+  }
+  .toc-list a:hover {
+    background: var(--surface-2);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .toc-list a.active {
+    background: var(--callout-imp-bg);
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 700;
+  }
+  .sidebar-foot {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sidebar-foot a {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sidebar-foot a:hover { color: var(--accent); }
+
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 65;
+  }
+  .drawer-backdrop.open { display: block; }
+
+  .container {
+    flex: 1;
+    min-width: 0;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--callout-imp-bg);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .hero-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 30px;
+  }
+
+  h2 {
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    font-size: 21px;
+    color: var(--accent);
+    scroll-margin-top: 24px;
+  }
+  h2:first-child { margin-top: 6px; }
+  h3 {
+    margin: 26px 0 10px;
+    font-size: 17px;
+    color: var(--accent-2);
+    scroll-margin-top: 24px;
+  }
+  p { margin: 10px 0; }
+  ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  hr { border: none; border-top: 1px dashed var(--border); margin: 26px 0; }
+  strong { color: var(--strong); font-weight: 700; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Inline game skill / support / passive icon chips */
+  .game-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 7px 1px 3px;
+    margin: 1px 1px;
+    border-radius: 6px;
+    vertical-align: -4px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .chip-skill {
+    background: var(--chip-skill-bg);
+    border-color: var(--chip-skill-bd);
+  }
+  .chip-support {
+    background: var(--chip-support-bg);
+    border-color: var(--chip-support-bd);
+  }
+  .chip-passive {
+    background: var(--chip-passive-bg);
+    border-color: var(--chip-passive-bd);
+  }
+  .chip-support strong {
+    color: var(--accent-2);
+  }
+  .icon-prefix {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-left: 3px;
+  }
+  .game-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: #0d1017;
+    padding: 1px;
+  }
+  .chip-ascendancy {
+    background: rgba(192, 132, 252, 0.12);
+    border-color: rgba(192, 132, 252, 0.42);
+  }
+  .icon-ascendancy {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #c084fc;
+    padding: 1px;
+  }
+
+  .icon-support {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+  }
+  .icon-passive {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #d4a44c;
+    padding: 1px;
+  }
+
+  /* Dedicated Notable Passive Cards */
+  .notable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .notable-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px;
+    break-inside: avoid;
+  }
+  .notable-icon-ring {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #242018 0%, #0d0f14 75%);
+    border: 2.5px solid #d9a74a;
+    box-shadow: 0 0 12px rgba(217, 167, 74, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .notable-icon-ring img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .notable-rank {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111318;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .notable-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .notable-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--strong);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+  .notable-en {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .notable-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .notable-stat {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .notable-stat .badge-order {
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .badge-order {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    vertical-align: baseline;
+  }
+
+  .flow-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin: 18px 0 22px;
+    overflow-x: auto;
+    padding: 4px 2px;
+  }
+  .flow-card {
+    flex: 1 1 0;
+    min-width: 152px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 11px;
+  }
+  .flow-lvl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .flow-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+  .flow-icons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .flow-mini-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #0d1017;
+    border: 1px solid var(--chip-skill-bd);
+    padding: 2px;
+  }
+  .flow-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .callout {
+    border-left: 4px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 13px 16px;
+    margin: 16px 0;
+    break-inside: avoid;
+  }
+  .callout-important { background: var(--callout-imp-bg); border-color: var(--callout-imp-bd); }
+  .callout-tip { background: var(--callout-tip-bg); border-color: var(--callout-tip-bd); }
+  .callout-note { background: var(--callout-note-bg); border-color: var(--callout-note-bd); }
+  .callout-warning { background: var(--callout-warn-bg); border-color: var(--callout-warn-bd); }
+  .callout-caution { background: var(--callout-danger-bg); border-color: var(--callout-danger-bd); }
+  .callout-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .callout-body p:last-child, .callout-body ul:last-child { margin-bottom: 0; }
+
+  .combo-box {
+    margin: 12px 0 16px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2);
+    border-radius: 8px;
+    break-inside: avoid;
+    line-height: 2.0;
+  }
+  .combo-box p { margin: 4px 0; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+  }
+  thead { background: var(--table-head); }
+  th, td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  tbody tr:last-child td { border-bottom: none; }
+  td.col-first { white-space: nowrap; }
+
+  .shot-card {
+    margin: 16px 0 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .shot-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto;
+  }
+  .shot-card figcaption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+  }
+  .img-grid .shot-card { margin: 0; }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 26px;
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0,0,0,0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  }
+
+  @media (max-width: 1060px) {
+    .mobile-bar { display: flex; }
+    .page-shell { display: block; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 84vw;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.45);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .container { padding: 18px 16px 56px; }
+    h2, h3 { scroll-margin-top: 64px; }
+  }
+  @media (max-width: 820px) {
+    .notable-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .content { padding: 18px 14px; }
+    .hero { padding: 18px 16px; }
+    .hero h1 { font-size: 20px; }
+    .img-grid { grid-template-columns: 1fr; }
+    td.col-first { white-space: normal; }
+  }
+
+  @page {
+    size: A4;
+    margin: 11mm 10mm 12mm 10mm;
+  }
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #1f2430 !important;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .sidebar, .mobile-bar, .drawer-backdrop, .lightbox, .footer { display: none !important; }
+    .page-shell { display: block; max-width: 100%; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .hero {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      background: #fafbfc !important;
+      border: 1px solid #d5dbe6 !important;
+      border-top: 3px solid #9a5b13 !important;
+    }
+    .hero h1 { font-size: 18px; }
+    .content { padding: 0; border: none; background: #ffffff !important; }
+    h2 { font-size: 15px; margin: 18px 0 8px; padding-bottom: 4px; break-after: avoid; }
+    h3 { font-size: 13px; margin: 14px 0 6px; break-after: avoid; }
+    .game-icon { width: 16px; height: 16px; }
+    .flow-wrap { overflow: visible; gap: 5px; margin: 10px 0 12px; break-inside: avoid; }
+    .flow-card { min-width: 0; padding: 7px 7px; background: #f6f8fb !important; }
+    .flow-mini-icon { width: 18px; height: 18px; }
+    .flow-title { font-size: 11.5px; }
+    .flow-desc { font-size: 10px; }
+    .notable-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .notable-card { padding: 8px; background: #f8f9fb !important; }
+    .notable-icon-ring { width: 38px; height: 38px; }
+    .notable-icon-ring img { width: 28px; height: 28px; }
+    .table-wrap { overflow: visible; margin: 8px 0 12px; border-radius: 6px; }
+    table { font-size: 10.5px; }
+    th, td { padding: 5px 7px; }
+    tr { break-inside: avoid; }
+    td.col-first { white-space: normal; width: 22%; }
+    .shot-card { margin: 8px 0 12px; padding: 6px; background: #f8f9fb !important; break-inside: avoid; }
+    .shot-card img { max-height: 118mm; width: auto; max-width: 100%; }
+    .shot-card figcaption { font-size: 9.5px; margin-top: 4px; }
+    .callout, .combo-box { padding: 8px 11px; margin: 8px 0 10px; font-size: 11px; }
+    hr { margin: 12px 0; }
+  }
+
+  .notable-name,.notable-en { overflow-wrap:anywhere; }
+  @media print { .notable-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+  .build-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .build-switch a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .build-switch small { font-size: 10px; opacity: .85; }
+  .build-switch a:hover,
+  .build-switch a:focus-visible,
+  .build-switch a[aria-current="page"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .build-switch a[aria-current="page"] { background: var(--surface-2); font-weight: 700; }
+  @media print { .build-switch { display: none !important; } }
+</style>
+</head>
+<body id="top">
+  <div class="mobile-bar">
+    <button class="menu-btn" onclick="openDrawer()">☰ 目录</button>
+    <div class="mobile-title">PoE 2 · Fubgun 暗影终局陷阱攻略</div>
+    <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 浅色</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">PoE 2 · 1.0 暗影构筑</div>
+        <div class="sidebar-sub">Fubgun 潛伏者终局陷阱 · 章节目录</div>
+        <nav class="build-switch" aria-label="切换暗影构筑"><a href="index.html">陷阱开荒 <small>(Fubgun)</small></a><a href="endgame.html" aria-current="page">终局陷阱 <small>(Fubgun)</small></a><a href="gas-arrow.html">毒氣箭矢 <small>(Fubgun)</small></a><a href="dagger.html">匕首开荒 <small>(GuyThatDies)</small></a></nav>
+        <div class="sidebar-actions">
+          <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 切换浅色</button>
+        </div>
+      </div>
+      <nav class="toc-scroll" aria-label="攻略目录">
+        <ul class="toc-list">
+<li class="toc-h2"><a href="#sec-1" data-toc-id="sec-1" onclick="closeDrawer()">一、从碎冰转到靈體穿刺</a></li>
+<li class="toc-h2"><a href="#sec-2" data-toc-id="sec-2" onclick="closeDrawer()">二、装备优先级与制作</a></li>
+<li class="toc-h3"><a href="#sub-2-39" data-toc-id="sub-2-39" onclick="closeDrawer()">药剂与三护符</a></li>
+<li class="toc-h2"><a href="#sec-3" data-toc-id="sec-3" onclick="closeDrawer()">三、技能、辅助顺序与实战循环</a></li>
+<li class="toc-h3"><a href="#sub-3-68" data-toc-id="sub-3-68" onclick="closeDrawer()">刷图与 Boss</a></li>
+<li class="toc-h2"><a href="#sec-4" data-toc-id="sec-4" onclick="closeDrawer()">四、潛伏者 8/8 昇華与天赋树</a></li>
+<li class="toc-h3"><a href="#sub-4-75" data-toc-id="sub-4-75" onclick="closeDrawer()">昇華顺序</a></li>
+<li class="toc-h3"><a href="#sub-4-86" data-toc-id="sub-4-86" onclick="closeDrawer()">主干 · 19 个显著天赋</a></li>
+<li class="toc-h3"><a href="#sub-4-108" data-toc-id="sub-4-108" onclick="closeDrawer()">武器组 1 · 8 个输出天赋</a></li>
+<li class="toc-h3"><a href="#sub-4-119" data-toc-id="sub-4-119" onclick="closeDrawer()">武器组 2 · 6 个机动与防御天赋</a></li>
+<li class="toc-h2"><a href="#sec-5" data-toc-id="sec-5" onclick="closeDrawer()">五、剧情永久奖励</a></li>
+<li class="toc-h3"><a href="#sub-5-132" data-toc-id="sub-5-132" onclick="closeDrawer()">可选奖励</a></li>
+<li class="toc-h3"><a href="#sub-5-146" data-toc-id="sub-5-146" onclick="closeDrawer()">额外武器组天赋点</a></li>
+<li class="toc-h3"><a href="#sub-5-170" data-toc-id="sub-5-170" onclick="closeDrawer()">抗性、精魂、生命与功能解锁</a></li>
+<li class="toc-h2"><a href="#sec-6" data-toc-id="sec-6" onclick="closeDrawer()">六、繁中／英文术语速查</a></li>
+</ul>
+      </nav>
+      <div class="sidebar-foot">
+        <span>同步：2026-12-14</span>
+        <a href="#top" onclick="closeDrawer()">↑ 回到顶部</a>
+      </div>
+    </aside>
+
+    <div class="container">
+      <header class="hero">
+        <div class="hero-tags">
+          <span class="tag">Path of Exile 2 · 1.0</span>
+          <span class="tag">暗影刺客 · 潛伏者终局陷阱</span>
+          <span class="tag">简中正文 · 繁中游戏术语</span>
+        </div>
+        <h1>Fubgun《流放之路 2》1.0 暗影终局陷阱攻略</h1>
+        <p class="hero-sub">靈體穿刺与神經毒素 · 90 精魂 · 双武器组天赋</p>
+      </header>
+
+      <main class="content">
+        <div class="callout callout-important"><div class="callout-title">📌 版本与进度说明</div><div class="callout-body"><ul><li><strong>同步日期 / 原帖更新</strong>：2026-12-14 · <a href="https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide" target="_blank" rel="noopener">Mobalytics 原帖</a> · <a href="https://www.youtube.com/watch?v=3z3VySzHt-U" target="_blank" rel="noopener">Fubgun 实战视频</a></li><li><strong>参考角色</strong>：FubgunShadow（93 级 <strong>潛伏者</strong> / Infiltrator）。</li><li><strong>转型门槛</strong>：剧情通关、拿到 6 点昇華并点出 <span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_maligaro.webp" alt="目標：馬雷葛蘿的工作坊"><strong>目標：馬雷葛蘿的工作坊</strong></span>（Target: Maligaro&#x27;s Workshop）。此前用<a href="index.html">陷阱开荒篇</a>的 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/concussive_trap.png" alt="震盪陷阱"><strong>震盪陷阱</strong></span>（Concussive Trap）＋ <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/freezing_trap.png" alt="冰凍陷阱"><strong>冰凍陷阱</strong></span>（Freezing Trap），保留原有开荒装备直到转型条件齐全。</li></ul></div></div>
+<h2 id="sec-1">一、从碎冰转到靈體穿刺</h2>
+<p><span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_labyrinth.webp" alt="目標：帝王試煉迷宮"><strong>目標：帝王試煉迷宮</strong></span>（Target: The Lord&#x27;s Labyrinth）让危害引爆时触发 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span>（Dart Traps）。<span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_maligaro.webp" alt="目標：馬雷葛蘿的工作坊"><strong>目標：馬雷葛蘿的工作坊</strong></span> 将施加的 <strong>穿刺</strong>（Impale）转为 <strong>靈體穿刺</strong>（Spectral Impale），引出穿刺的混沌范围伤害会施加 <strong>神經毒素</strong>（Neurotoxin）。用 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/shrapnel_trap.webp" alt="彈片陷阱"><strong>彈片陷阱</strong></span>（Shrapnel Trap）铺场，接 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/null_trap.png" alt="虛無陷阱"><strong>虛無陷阱</strong></span>（Null Trap）扫怪；打 Boss 时把充能集中给 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/cluster_trap.webp" alt="群集陷阱"><strong>群集陷阱</strong></span>（Cluster Trap）。</p>
+<div class="callout callout-caution"><div class="callout-title">🚨 重要警告</div><div class="callout-body"><p><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span> 必须吃到任意来源的 <strong>附加閃電點傷</strong> 才能触发 <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/living_lightning_2.webp" alt="活躍閃電 II"><strong>活躍閃電 II</strong></span>（Living Lightning II）。可用带攻击闪电点伤的戒指、在陷阱武器插一颗闪电符文，或把 <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/dagger/icons/lightning_attunement.webp" alt="閃電同調"><strong>閃電同調</strong></span>（Lightning Attunement）连到 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span>。后者是补点伤的备选，原帖五连见技能表。</p></div></div>
+<p><span class="game-chip chip-passive"><img class="game-icon icon-passive" src="images/endgame/icons/pas_subterfuge_mask.webp" alt="欺詐面具"><strong>欺詐面具</strong></span>（Subterfuge Mask）按头盔的装备能量护盾（ES）增加闪避，头盔以 400+ ES 为提升目标。<span class="game-chip chip-passive"><img class="game-icon icon-passive" src="images/endgame/icons/pas_spectral_ward.webp" alt="光譜守護"><strong>光譜守護</strong></span>（Spectral Ward）按胸甲的装备闪避增加最大 ES，优先高纯闪或高数值闪避／护盾胸甲。两者叠加 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/endgame/icons/ghost_dance.webp" alt="鬼魂之舞"><strong>鬼魂之舞</strong></span>（Ghost Dance）与 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/wind_dancer.webp" alt="風魔舞者"><strong>風魔舞者</strong></span>（Wind Dancer），让闪避、护盾上限和护盾恢复配合起来。</p>
+<div class="flow-wrap"><div class="flow-card"><div class="flow-lvl">开荒</div><div class="flow-title">冻住再碎冰</div><div class="flow-icons"><img class="flow-mini-icon" src="images/icons/freezing_trap.png" alt="冰凍陷阱" title="冰凍陷阱"><img class="flow-mini-icon" src="images/icons/concussive_trap.png" alt="震盪陷阱" title="震盪陷阱"></div><div class="flow-desc">剧情期沿用熟悉的爆发循环</div></div><div class="flow-arrow">➜</div><div class="flow-card"><div class="flow-lvl">6 点昇華</div><div class="flow-title">点出工作坊</div><div class="flow-icons"><img class="flow-mini-icon" src="images/icons/asc_maligaro.webp" alt="目標：馬雷葛蘿的工作坊" title="目標：馬雷葛蘿的工作坊"><img class="flow-mini-icon" src="images/icons/dart_trap.webp" alt="飛鏢陷阱" title="飛鏢陷阱"></div><div class="flow-desc">带闪电点伤再转型</div></div><div class="flow-arrow">➜</div><div class="flow-card"><div class="flow-lvl">刷图</div><div class="flow-title">两次投掷清怪</div><div class="flow-icons"><img class="flow-mini-icon" src="images/icons/shrapnel_trap.webp" alt="彈片陷阱" title="彈片陷阱"><img class="flow-mini-icon" src="images/icons/null_trap.png" alt="虛無陷阱" title="虛無陷阱"></div><div class="flow-desc">一发彈片接一发虛無</div></div><div class="flow-arrow">➜</div><div class="flow-card"><div class="flow-lvl">Boss</div><div class="flow-title">集中消耗残片</div><div class="flow-icons"><img class="flow-mini-icon" src="images/icons/despair.webp" alt="絕望" title="絕望"><img class="flow-mini-icon" src="images/endgame/icons/contingency_plan.webp" alt="應急計畫" title="應急計畫"><img class="flow-mini-icon" src="images/icons/cluster_trap.webp" alt="群集陷阱" title="群集陷阱"></div><div class="flow-desc">挂诅咒、开爆发、连发群集</div></div></div>
+<h2 id="sec-2">二、装备优先级与制作</h2>
+<p>表中顺序沿用原帖。已有能用的开荒陷阱武器时，先把盾头、切组匕首和戒指补齐。做最终陷阱武器时另按 <strong>% 物理伤害 → 物理点伤 → 所有陷阱技能等级 → 暴击</strong> 排优先级。商人刷到高 % 物伤底子就买下来，集中投入品质、孔位和符文；防具用抗性符文补缺口，陷阱武器优先 <strong>鍛鐵符文</strong>（Iron Rune）。</p>
+<div class="table-wrap"><table><thead><tr><th>顺序</th><th>部位与底材</th><th>重点词缀与符文</th></tr></thead><tbody><tr><td class="col-first">1</td><td>头盔 · <strong>巫術頭冠</strong>（Sorcerous Tiara）</td><td>样装 379 ES，追 400+ ES。优先固定及百分比 ES，再找火抗、智慧；样装用火抗符文。</td></tr><tr><td class="col-first">2</td><td>组 2 主手 · <strong>鎖甲破壞者</strong>（Mail Breaker）</td><td>隐含伏击击中破 400–500 护甲；找命中、攻速、击杀回生命、物理伤害偷取生命。</td></tr><tr><td class="col-first">3</td><td>组 2 副手 · <strong>巫婆小刀</strong>（Crone Knife）</td><td>附加闪电点伤、攻速。检查 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span> 触发时实际可用的闪电来源。</td></tr><tr><td class="col-first">4</td><td>左戒 · <strong>紅玉戒指</strong>（Ruby Ring）</td><td>攻击物理点伤、生命、命中、敏捷、稀有度、闪电抗性。</td></tr><tr><td class="col-first">5</td><td>右戒 · <strong>紅玉戒指</strong>（Ruby Ring）</td><td>原帖攻击闪电点伤参考 1–28 至 1–32，用于 <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/living_lightning_2.webp" alt="活躍閃電 II"><strong>活躍閃電 II</strong></span>；另找攻击物理点伤、% 混沌伤害和三元素抗性。</td></tr><tr><td class="col-first">6</td><td>项链 · <strong>恆星項鍊</strong>（Stellar Amulet）</td><td>隐含全属性；优先所有陷阱技能等级 +2、% ES，再找稀有度、暴击伤害加成、敏捷。</td></tr><tr><td class="col-first">7</td><td>胸甲 · <strong>訓鷹者外衣</strong>（Falconer&#x27;s Jacket）</td><td>样装 1388 闪避／427 ES，追高阶固定及百分比闪避／ES，再补敏捷、闪电抗性。样装用两颗 14% 护甲／闪避／ES 符文和一颗 5% 移速符文。</td></tr><tr><td class="col-first">8</td><td>手套 · <strong>追隨者腕帶</strong>（Adherent Cuffs）</td><td>攻击物理点伤、生命、攻速、抗性；样装用冰抗符文。</td></tr><tr><td class="col-first">9</td><td>腰带 · <strong>華麗腰帶</strong>（Ornate Belt）</td><td>隐含减少护符充能消耗，1–3 个护符栏位；找生命、力量和抗性。</td></tr><tr><td class="col-first">10</td><td>鞋 · <strong>速行輕鞋</strong>（Quickslip Shoes）</td><td>优先 25%+ 移速，补生命、魔力、抗性、生命回复；样装用冰抗符文。</td></tr><tr><td class="col-first">11</td><td>组 1 主手 · <strong>傑作陷阱</strong>（Masterwork Trap）</td><td>需求 78 级、100 智慧、86 敏捷；陷阱上限 +1。参考 135–154% 物伤、附加 (16–24) 至 (28–42) 物伤、所有陷阱技能等级 +4、17–19% 攻速。用 <strong>鍛鐵符文</strong>，缺闪电点伤时腾一孔给闪电符文。</td></tr></tbody></table></div>
+<h3 id="sub-2-39">药剂与三护符</h3>
+<div class="table-wrap"><table><thead><tr><th>物品</th><th>选择</th></tr></thead><tbody><tr><td class="col-first"><strong>終極生命藥劑</strong>（Ultimate Life Flask）</td><td>28–30% 恢复立即生效，搭配击杀获得充能。</td></tr><tr><td class="col-first"><strong>終極魔力藥劑</strong>（Ultimate Mana Flask）</td><td>提高恢复量与最大充能。</td></tr><tr><td class="col-first"><strong>解凍護符</strong>（Thawing Charm）</td><td>冻结时触发；找恢复生命与最大充能。</td></tr><tr><td class="col-first"><strong>斧頭之隕</strong>（The Fall of the Axe）</td><td>传奇 <strong>白銀護符</strong>（Silver Charm），受缓速影响时触发，效果期间获得 <strong>猛攻</strong>（Onslaught）。</td></tr><tr><td class="col-first"><strong>滅火護符</strong>（Dousing Charm）</td><td>点燃时触发；优先最大充能。</td></tr></tbody></table></div>
+<p>原帖天赋留了 2 个珠宝插槽，示例配置未插珠宝。</p>
+<h2 id="sec-3">三、技能、辅助顺序与实战循环</h2>
+<p><strong>辅助容量</strong>为 <strong>力量 50 ｜ 敏捷 60 ｜ 智慧 40</strong>。<strong>精魂预算 90</strong>，由 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/endgame/icons/ghost_dance.webp" alt="鬼魂之舞"><strong>鬼魂之舞</strong></span> 30、<span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/wind_dancer.webp" alt="風魔舞者"><strong>風魔舞者</strong></span> 30、<span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/scrap_collector.webp" alt="拾荒者護板"><strong>拾荒者護板</strong></span>（Scrap Collector）30 组成。表中的圈号是跨技能的全局升级顺序，数字越小越先补。</p>
+<div class="table-wrap"><table><thead><tr><th>技能（繁中 / 英文）</th><th>武器组与用途</th><th>辅助连法与全局优先级</th></tr></thead><tbody><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/shrapnel_trap.webp" alt="彈片陷阱"><strong>彈片陷阱</strong></span>（Shrapnel Trap）</td><td>武器组 1 · 清图</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/brutality_2.webp" alt="野性殘暴 II"><strong>野性殘暴 II</strong></span>（Brutality II）<span class="badge-order">④</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/heft.webp" alt="分量"><strong>分量</strong></span>（Heft）<span class="badge-order">⑤</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/magnified_area_2.webp" alt="範圍擴大 II"><strong>範圍擴大 II</strong></span>（Magnified Area II）<span class="badge-order">⑥</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/rearm_2.webp" alt="重新佈署 II"><strong>重新佈署 II</strong></span>（Rearm II）<span class="badge-order">⑦</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/longshot_2.webp" alt="遠程射擊 II"><strong>遠程射擊 II</strong></span>（Longshot II）<span class="badge-order">㉗</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/cluster_trap.webp" alt="群集陷阱"><strong>群集陷阱</strong></span>（Cluster Trap）</td><td>武器组 1 · Boss</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/brutality_2.webp" alt="野性殘暴 II"><strong>野性殘暴 II</strong></span>（Brutality II）<span class="badge-order">⑫</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/rearm_2.webp" alt="重新佈署 II"><strong>重新佈署 II</strong></span>（Rearm II）<span class="badge-order">⑬</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/concentrated_area.webp" alt="集中範圍"><strong>集中範圍</strong></span>（Concentrated Area）<span class="badge-order">⑭</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/heft.webp" alt="分量"><strong>分量</strong></span>（Heft）<span class="badge-order">⑮</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/close_combat_2.webp" alt="近身戰 II"><strong>近身戰 II</strong></span>（Close Combat II）<span class="badge-order">⑯</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/null_trap.png" alt="虛無陷阱"><strong>虛無陷阱</strong></span>（Null Trap）</td><td>武器组 1 · 清图</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/chaos_attunement.webp" alt="混沌同調"><strong>混沌同調</strong></span>（Chaos Attunement）<span class="badge-order">⑳</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/magnified_area_2.webp" alt="範圍擴大 II"><strong>範圍擴大 II</strong></span>（Magnified Area II）<span class="badge-order">㉑</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/rearm_2.webp" alt="重新佈署 II"><strong>重新佈署 II</strong></span>（Rearm II）<span class="badge-order">㉒</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/brutality_2.webp" alt="野性殘暴 II"><strong>野性殘暴 II</strong></span>（Brutality II）<span class="badge-order">㉓</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/endgame/icons/ghost_dance.webp" alt="鬼魂之舞"><strong>鬼魂之舞</strong></span>（Ghost Dance）</td><td>常驻 · 17 级 · 精魂 30</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/cooldown_recovery_1.webp" alt="冷卻時間恢復 I"><strong>冷卻時間恢復 I</strong></span>（Cooldown Recovery I）<span class="badge-order">②</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/wind_dancer.webp" alt="風魔舞者"><strong>風魔舞者</strong></span>（Wind Dancer）</td><td>常驻 · 12 级 · 精魂 30</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/knockback.webp" alt="擊退"><strong>擊退</strong></span>（Knockback）<span class="badge-order">③</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span>（Dart Traps）</td><td>二升赋予 · 自动触发</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/living_lightning_2.webp" alt="活躍閃電 II"><strong>活躍閃電 II</strong></span>（Living Lightning II）<span class="badge-order">⑧</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/ricochet_2.webp" alt="彈射 II"><strong>彈射 II</strong></span>（Ricochet II）<span class="badge-order">⑨</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/excision.webp" alt="割除"><strong>割除</strong></span>（Excision）<span class="badge-order">⑩</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/chain_3.webp" alt="連鎖 III"><strong>連鎖 III</strong></span>（Chain III）<span class="badge-order">⑪</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/multishot_2.webp" alt="多重射擊 II"><strong>多重射擊 II</strong></span>（Multishot II）<span class="badge-order">㉖</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/scrap_collector.webp" alt="拾荒者護板"><strong>拾荒者護板</strong></span>（Scrap Collector）</td><td>常驻 · 精魂 30</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/harmonic_remnants_2.webp" alt="和諧殘跡 II"><strong>和諧殘跡 II</strong></span>（Harmonic Remnants II）<span class="badge-order">⑰</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/abundant_remnants_2.webp" alt="豐沛痕跡 II"><strong>豐沛痕跡 II</strong></span>（Abundant Remnants II）<span class="badge-order">⑱</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/shroud.png" alt="暗影斗篷"><strong>暗影斗篷</strong></span>（Shroud）</td><td>武器组 2 · 位移</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/rapid_attacks.webp" alt="疾速攻擊 II"><strong>疾速攻擊 II</strong></span>（Rapid Attacks II）<span class="badge-order">㉚</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/rage_3.webp" alt="盛怒 III"><strong>盛怒 III</strong></span>（Rage III）<span class="badge-order">⑲</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/despair.webp" alt="絕望"><strong>絕望</strong></span>（Despair）</td><td><strong>武器组 2</strong> · 18 级</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/efficiency_2.webp" alt="效率 II"><strong>效率 II</strong></span>（Efficiency II）<span class="badge-order">①</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/prolonged_duration_2.webp" alt="延長持續時間 II"><strong>延長持續時間 II</strong></span>（Prolonged Duration II）<span class="badge-order">㉘</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/icons/heightened_curse.webp" alt="強效詛咒"><strong>強效詛咒</strong></span>（Heightened Curse）<span class="badge-order">㉙</span></td></tr><tr><td class="col-first"><span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/endgame/icons/contingency_plan.webp" alt="應急計畫"><strong>應急計畫</strong></span>（Contingency Plan）</td><td>Boss 爆发</td><td><span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/prolonged_duration_2.webp" alt="延長持續時間 II"><strong>延長持續時間 II</strong></span>（Prolonged Duration II）<span class="badge-order">㉔</span> + <span class="game-chip chip-support"><img class="game-icon icon-support" src="images/endgame/icons/cooldown_recovery_2.webp" alt="冷卻時間恢復 II"><strong>冷卻時間恢復 II</strong></span>（Cooldown Recovery II）<span class="badge-order">㉕</span></td></tr></tbody></table></div>
+<h3 id="sub-3-68">刷图与 Boss</h3>
+<ul><li><strong>刷图</strong>：丢 <span class="game-chip chip-skill"><span class="icon-prefix">1× </span><img class="game-icon icon-skill" src="images/icons/shrapnel_trap.webp" alt="彈片陷阱"><strong>彈片陷阱</strong></span>，再丢 <span class="game-chip chip-skill"><span class="icon-prefix">1× </span><img class="game-icon icon-skill" src="images/icons/null_trap.png" alt="虛無陷阱"><strong>虛無陷阱</strong></span>。一般怪群先按这两步走，留充能给下一群。</li><li><strong>Boss</strong>：切武器组 2 挂 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/despair.webp" alt="絕望"><strong>絕望</strong></span>（Despair）→ 开 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/endgame/icons/contingency_plan.webp" alt="應急計畫"><strong>應急計畫</strong></span>（Contingency Plan）→ 回武器组 1 连发 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/cluster_trap.webp" alt="群集陷阱"><strong>群集陷阱</strong></span>／<span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/shrapnel_trap.webp" alt="彈片陷阱"><strong>彈片陷阱</strong></span>。把 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/scrap_collector.webp" alt="拾荒者護板"><strong>拾荒者護板</strong></span> 的残片全喂给 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/cluster_trap.webp" alt="群集陷阱"><strong>群集陷阱</strong></span>，有残片时先用掉它的充能再拾取。</li></ul>
+<h2 id="sec-4">四、潛伏者 8/8 昇華与天赋树</h2>
+<h3 id="sub-4-75">昇華顺序</h3>
+<ol><li><span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_expert_planning.webp" alt="專業規劃"><strong>專業規劃</strong></span>（Expert Planning），非立即生效的冷却技能使用次数 +1，冷却恢复速度提高 30%。</li><li><span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_labyrinth.webp" alt="目標：帝王試煉迷宮"><strong>目標：帝王試煉迷宮</strong></span>（Target: The Lord&#x27;s Labyrinth），获得 <span class="game-chip chip-skill"><img class="game-icon icon-skill" src="images/icons/dart_trap.webp" alt="飛鏢陷阱"><strong>飛鏢陷阱</strong></span>，由自身危害引爆触发。</li><li><span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_maligaro.webp" alt="目標：馬雷葛蘿的工作坊"><strong>目標：馬雷葛蘿的工作坊</strong></span>（Target: Maligaro&#x27;s Workshop），施加的穿刺变为 <strong>靈體穿刺</strong>，引出穿刺的混沌范围伤害施加 <strong>神經毒素</strong>。这是转型必点。</li><li><span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/icons/asc_grand_heist.webp" alt="宏偉劫盜"><strong>宏偉劫盜</strong></span>（The Grand Heist），提供 <span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/endgame/icons/asc_izaros_prototype.webp" alt="伊澤洛的原型"><strong>伊澤洛的原型</strong></span>（Izaro&#x27;s Prototype）／<span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/endgame/icons/asc_cadigans_masterwork.webp" alt="卡迪根的巨作"><strong>卡迪根的巨作</strong></span>（Cadigan&#x27;s Masterwork）二选一。原帖另提到 <span class="game-chip chip-ascendancy"><img class="game-icon icon-ascendancy" src="images/endgame/icons/asc_maligaros_perfection.webp" alt="馬雷葛蘿的完美"><strong>馬雷葛蘿的完美</strong></span>（Maligaro&#x27;s Perfection），此处按规划器点法记录第四升。</li></ol>
+<p>规划器快照显示主干超出标示上限 9 点（约 132/123），武器组 1 为 24/24，组 2 为 17/24。按角色可用点数先保证主干机制与组 1 输出，再补组 2 的机动、防御和珠宝槽。</p>
+<figure class="shot-card shot-single"><img src="images/endgame/tree_01_endgame.png" alt="终局陷阱天赋树 · 主干与双武器组" onclick="openLightbox(this)"><figcaption>终局陷阱天赋树 · 主干与双武器组（点击图片可放大）</figcaption></figure>
+<h3 id="sub-4-86">主干 · 19 个显著天赋</h3>
+<div class="notable-grid">
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">1</span><img src="images/icons/nimble_hands.webp" alt="靈巧雙手">  </div>  <div class="notable-info">    <div class="notable-name">靈巧雙手 <span class="notable-en">Nimble Hands</span></div>    <div class="notable-stats"><div class="notable-stat">敏捷与智慧各 +5，技能速度提高 8%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">2</span><img src="images/dagger/icons/mindful_awareness.webp" alt="正念覺察">  </div>  <div class="notable-info">    <div class="notable-name">正念覺察 <span class="notable-en">Mindful Awareness</span></div>    <div class="notable-stats"><div class="notable-stat">闪避与能量护盾各提高 24%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">3</span><img src="images/dagger/icons/shadewalk.webp" alt="影行">  </div>  <div class="notable-info">    <div class="notable-name">影行 <span class="notable-en">Shadewalk</span></div>    <div class="notable-stats"><div class="notable-stat">敏捷与智慧各 +5，魔力回复率提高 15%，移速提高 4%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">4</span><img src="images/icons/weak_points.webp" alt="弱點">  </div>  <div class="notable-info">    <div class="notable-name">弱點 <span class="notable-en">Weak Points</span></div>    <div class="notable-stats"><div class="notable-stat">伤害型异常持续时间提高 10%</div><div class="notable-stat">过去 8 秒施加过伤害型异常时，伤害提高 16%</div><div class="notable-stat">过去 8 秒引出过穿刺时，伤害提高 16%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">5</span><img src="images/endgame/icons/pas_subterfuge_mask.webp" alt="欺詐面具">  </div>  <div class="notable-info">    <div class="notable-name">欺詐面具 <span class="notable-en">Subterfuge Mask</span></div>    <div class="notable-stats"><div class="notable-stat">头盔每 1 点装备能量护盾提供 1 点闪避。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">6</span><img src="images/endgame/icons/pas_agile_succession.webp" alt="敏捷演替">  </div>  <div class="notable-info">    <div class="notable-name">敏捷演替 <span class="notable-en">Agile Succession</span></div>    <div class="notable-stats"><div class="notable-stat">攻速提高 6%</div><div class="notable-stat">近期击中过敌人时，闪避提高 30%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">7</span><img src="images/dagger/icons/lasting_anguish.webp" alt="無盡苦痛">  </div>  <div class="notable-info">    <div class="notable-name">無盡苦痛 <span class="notable-en">Lasting Anguish</span></div>    <div class="notable-stats"><div class="notable-stat">有 25% 超越几率额外引出一层穿刺</div><div class="notable-stat">过去 8 秒每引出一层穿刺，使目标生命回复率降低 20%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">8</span><img src="images/dagger/icons/staggering_palm.webp" alt="撼敵之掌">  </div>  <div class="notable-info">    <div class="notable-name">撼敵之掌 <span class="notable-en">Staggering Palm</span></div>    <div class="notable-stats"><div class="notable-stat">物理伤害、击退距离和目眩（Daze）幅度各提高 25%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">9</span><img src="images/icons/pas_speed_recovery.webp" alt="工程謎團">  </div>  <div class="notable-info">    <div class="notable-name">工程謎團 <span class="notable-en">Engineering Enigma</span></div>    <div class="notable-stats"><div class="notable-stat">投掷陷阱的技能冷却使用次数 +1。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">10</span><img src="images/icons/pas_speed_recovery.webp" alt="專業工兵">  </div>  <div class="notable-info">    <div class="notable-name">專業工兵 <span class="notable-en">Specialty Sapper</span></div>    <div class="notable-stats"><div class="notable-stat">危害有 10% 超越几率重新武装</div><div class="notable-stat">由危害施加的触电或冻结可多消耗 1 次。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">11</span><img src="images/icons/pas_speed_recovery.webp" alt="催化觸發">  </div>  <div class="notable-info">    <div class="notable-name">催化觸發 <span class="notable-en">Catalytic Trigger</span></div>    <div class="notable-stats"><div class="notable-stat">击杀敌人时，敌人身上每种异常状态提供 10% 几率恢复一次陷阱冷却使用次数。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">12</span><img src="images/dagger/icons/stylebender.webp" alt="風格轉換">  </div>  <div class="notable-info">    <div class="notable-name">風格轉換 <span class="notable-en">Stylebender</span></div>    <div class="notable-stats"><div class="notable-stat">物理伤害提高 25%，力量 +10</div><div class="notable-stat">击中带异常的目标时，破甲量提高 30%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">13</span><img src="images/icons/pas_trap_damage.webp" alt="破壞裝置">  </div>  <div class="notable-info">    <div class="notable-name">破壞裝置 <span class="notable-en">Devastating Devices</span></div>    <div class="notable-stats"><div class="notable-stat">破除潜行时触发的第 1／2／3 个陷阱分别获得 10%／20%／40% 重新武装超越几率。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">14</span><img src="images/icons/pas_trap_damage.webp" alt="巧妙構築">  </div>  <div class="notable-info">    <div class="notable-name">巧妙構築 <span class="notable-en">Clever Construction</span></div>    <div class="notable-stats"><div class="notable-stat">所有陷阱技能等级 +1，陷阱上限 +1。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">15</span><img src="images/dagger/icons/vivisection.webp" alt="活體解剖">  </div>  <div class="notable-info">    <div class="notable-name">活體解剖 <span class="notable-en">Vivisection</span></div>    <div class="notable-stats"><div class="notable-stat">目标可承受的最大穿刺层数 +5。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">16</span><img src="images/icons/weak_points.webp" alt="凋落尖刺">  </div>  <div class="notable-info">    <div class="notable-name">凋落尖刺 <span class="notable-en">Blighted Barbs</span></div>    <div class="notable-stats"><div class="notable-stat">目标每有一层穿刺，诅咒幅度提高 2%，最多 20%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">17</span><img src="images/dagger/icons/torturer_s_thrill.webp" alt="拷問者的快感">  </div>  <div class="notable-info">    <div class="notable-name">拷問者的快感 <span class="notable-en">Torturer&#x27;s Thrill</span></div>    <div class="notable-stats"><div class="notable-stat">过去 8 秒每引出一层穿刺，穿刺幅度提高 4%，最多 40%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">18</span><img src="images/endgame/icons/pas_spectral_ward.webp" alt="光譜守護">  </div>  <div class="notable-info">    <div class="notable-name">光譜守護 <span class="notable-en">Spectral Ward</span></div>    <div class="notable-stats"><div class="notable-stat">胸甲每 12 点装备闪避提供 1 点最大能量护盾。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">19</span><img src="images/dagger/icons/careful_planning.webp" alt="審慎計畫">  </div>  <div class="notable-info">    <div class="notable-name">審慎計畫 <span class="notable-en">Careful Planning</span></div>    <div class="notable-stats"><div class="notable-stat">技能速度提高 5%，冷却恢复速度提高 15%。</div></div>  </div></div>
+</div>
+<h3 id="sub-4-108">武器组 1 · 8 个输出天赋</h3>
+<div class="notable-grid">
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">20</span><img src="images/icons/pas_attack_aoe.webp" alt="眩旋橫掃">  </div>  <div class="notable-info">    <div class="notable-name">眩旋橫掃 <span class="notable-en">Dizzying Sweep</span></div>    <div class="notable-stats"><div class="notable-stat">攻击范围伤害提高 20%，攻击范围提高 10%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">21</span><img src="images/dagger/icons/blinding_strike.webp" alt="致盲打擊">  </div>  <div class="notable-info">    <div class="notable-name">致盲打擊 <span class="notable-en">Blinding Strike</span></div>    <div class="notable-stats"><div class="notable-stat">攻击伤害提高 20%，致盲效果和晕眩累积各提高 10%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">22</span><img src="images/icons/pas_attack_speed.webp" alt="十重打擊">  </div>  <div class="notable-info">    <div class="notable-name">十重打擊 <span class="notable-en">Tenfold Attacks</span></div>    <div class="notable-stats"><div class="notable-stat">力量 +10，攻速提高 4%</div><div class="notable-stat">近期击中过敌人时，攻速再提高 6%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">23</span><img src="images/icons/pas_speed_recovery_notable.webp" alt="恐懼癱瘓">  </div>  <div class="notable-info">    <div class="notable-name">恐懼癱瘓 <span class="notable-en">Paralysed in Fear</span></div>    <div class="notable-stats"><div class="notable-stat">定身累积和致盲持续时间各提高 20%，使敌人定身时同时威吓 4 秒。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">24</span><img src="images/icons/concussive_attack.webp" alt="連續攻擊">  </div>  <div class="notable-info">    <div class="notable-name">連續攻擊 <span class="notable-en">Concussive Attack</span></div>    <div class="notable-stats"><div class="notable-stat">攻击伤害提高 25%，晕眩累积提高 15%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">25</span><img src="images/icons/pas_attack_aoe.webp" alt="狂亂延伸">  </div>  <div class="notable-info">    <div class="notable-name">狂亂延伸 <span class="notable-en">Frantic Reach</span></div>    <div class="notable-stats"><div class="notable-stat">攻击范围提高 15%，命中值降低 20%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">26</span><img src="images/endgame/icons/pas_imbibed_power.webp" alt="吸收之力">  </div>  <div class="notable-info">    <div class="notable-name">吸收之力 <span class="notable-en">Imbibed Power</span></div>    <div class="notable-stats"><div class="notable-stat">过去 8 秒用过药剂时攻速提高 6%</div><div class="notable-stat">过去 8 秒用过生命药剂时伤害提高 25%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">27</span><img src="images/dagger/icons/killer_instinct.webp" alt="殺手本能">  </div>  <div class="notable-info">    <div class="notable-name">殺手本能 <span class="notable-en">Killer Instinct</span></div>    <div class="notable-stats"><div class="notable-stat">满血时攻击伤害提高 40%，低血时提高 60%。</div></div>  </div></div>
+</div>
+<h3 id="sub-4-119">武器组 2 · 6 个机动与防御天赋</h3>
+<div class="notable-grid">
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">28</span><img src="images/endgame/icons/pas_escape_velocity.webp" alt="逃逸速度">  </div>  <div class="notable-info">    <div class="notable-name">逃逸速度 <span class="notable-en">Escape Velocity</span></div>    <div class="notable-stats"><div class="notable-stat">闪避提高 30%，移速提高 3%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">29</span><img src="images/endgame/icons/pas_catlike_agility.webp" alt="靈貓狡捷">  </div>  <div class="notable-info">    <div class="notable-name">靈貓狡捷 <span class="notable-en">Catlike Agility</span></div>    <div class="notable-stats"><div class="notable-stat">闪避提高 25%</div><div class="notable-stat">近期翻滚时闪避再提高 40%</div><div class="notable-stat">使用技能时的移速惩罚降低 3%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">30</span><img src="images/endgame/icons/pas_blur.webp" alt="模糊">  </div>  <div class="notable-info">    <div class="notable-name">模糊 <span class="notable-en">Blur</span></div>    <div class="notable-stats"><div class="notable-stat">敏捷 +10，闪避提高 20%，移速提高 4%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">31</span><img src="images/dagger/icons/from_the_shadows.webp" alt="來自暗影">  </div>  <div class="notable-info">    <div class="notable-name">來自暗影 <span class="notable-en">From the Shadows</span></div>    <div class="notable-stats"><div class="notable-stat">伏击技能伤害提高 30%</div><div class="notable-stat">近期破除潜行时闪避提高 30%，潜行时移速提高 6%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">32</span><img src="images/endgame/icons/pas_shimmering.webp" alt="閃閃發光">  </div>  <div class="notable-info">    <div class="notable-name">閃閃發光 <span class="notable-en">Shimmering</span></div>    <div class="notable-stats"><div class="notable-stat">能量护盾充能开始速度加快 10%</div><div class="notable-stat">近期未被击中时闪避提高 20%，拥有能量护盾时移速提高 3%。</div></div>  </div></div>
+<div class="notable-card">  <div class="notable-icon-ring">    <span class="notable-rank">33</span><img src="images/endgame/icons/pas_immaterial.webp" alt="無形">  </div>  <div class="notable-info">    <div class="notable-name">無形 <span class="notable-en">Immaterial</span></div>    <div class="notable-stats"><div class="notable-stat">拥有能量护盾时闪避提高 30%</div><div class="notable-stat">过去 2 秒内开始过能量护盾充能时，闪避提高 50%。</div></div>  </div></div>
+</div>
+<h2 id="sec-5">五、剧情永久奖励</h2>
+<p>沿用开荒篇同版本的剧情奖励。第五、六章与间章分别列出，按角色任务记录补漏。标注「繁中待核」的任务保留原文。</p>
+<h3 id="sub-5-132">可选奖励</h3>
+<div class="table-wrap"><table><thead><tr><th>章节</th><th>地图 / 任务（繁中 / 英文）</th><th>Fubgun 推荐选择（繁中 / 效果）</th></tr></thead><tbody><tr><td class="col-first"><strong>第二章</strong></td><td><strong>泰坦之谷</strong>（Valley of the Titans）— 聖物祭壇</td><td><strong>護符充能獲取提高 30%</strong> / <strong>+1 護符欄位</strong></td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>劇毒墓穴</strong>（The Venom Crypts）— 屍蛇毒液</td><td><strong>暈眩門檻提高 25%</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>瓦卡帕努島</strong>（Whakapanu Island）— 大白鯊</td><td><strong>全域護甲、閃避與能量護盾提高 30%</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>亡者之殿</strong>（Halls of the Dead）— 塔赫亞試煉</td><td><strong>+5% 閃電抗性</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>亡者之殿</strong>（Halls of the Dead）— 塔薩里奧試煉</td><td><strong>+5% 冰冷抗性</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>亡者之殿</strong>（Halls of the Dead）— 納瑪乎試煉</td><td><strong>+5% 火焰抗性</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>亡者之殿</strong>（Halls of the Dead）— 部落秘藥</td><td><strong>全域護甲、閃避與能量護盾提高 30%</strong></td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>棄置監獄</strong>（Abandoned Prison）— 正義女神</td><td><strong>藥劑的生命恢復效果提高 30%</strong></td></tr><tr><td class="col-first"><strong>間章</strong></td><td><strong>奇瑪</strong>（Qimah）— 塔巴納之柱</td><td><strong>冷卻回復率提高 12%</strong></td></tr></tbody></table></div>
+<h3 id="sub-5-146">额外武器组天赋点</h3>
+<div class="table-wrap"><table><thead><tr><th>章节</th><th>地图与目标（繁中 / 英文）</th><th>奖励</th></tr></thead><tbody><tr><td class="col-first"><strong>第一章</strong></td><td><strong>獵場</strong>（Hunting Grounds）— 击杀 <strong>鴉鈴</strong>（The Crowbell）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第一章</strong></td><td><strong>奧格姆農地</strong>（Ogham Farmlands）— 拾取 <strong>魯特琴</strong> 后交给 <strong>烏娜</strong>（Una&#x27;s Hut）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第二章</strong></td><td><strong>凱斯城</strong>（Keth）— 击杀 <strong>卡巴拉</strong>（Kabala, Constrictor Queen）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第二章</strong></td><td><strong>戴斯哈</strong>（Deshar）— 拾取 <strong>遺書</strong>（Final Letter）回城交付</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>叢林遺跡</strong>（Jungle Ruins）— 击杀 <strong>神威銀拳</strong>（Mighty Silverfist）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>阿戈拉</strong>（Aggorat）— 献祭 <strong>犧牲之心</strong>（Blood Sacrifice）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>旅程之末</strong>（Journey&#x27;s End）— 击杀 <strong>哈特林統帥</strong>（Captain Hartlin）</td><td>+2 武器组天赋点，另有 13 级技能宝石与 <strong>譫妄</strong>（Delirium）掉落</td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>亡者之殿</strong>（Halls of the Dead）— 击杀 <strong>白之亞瑪</strong>（Yama The White）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第五章</strong></td><td><strong>逸樂之窟</strong>（Den of Pleasure）— Theater of Flesh〔繁中待核〕</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第五章</strong></td><td><strong>衛士角鬥場</strong>（The Grand Arena）— <strong>特拉特斯獨眼巨人．薩克斯</strong>（Thrax, Cyclops of Trarthus）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>第六章</strong></td><td><strong>歐莉雅娜之夢</strong>（Oriana&#x27;s Dream）— Church of the Fractured〔繁中待核〕</td><td>+2 武器组天赋点</td></tr></tbody></table></div>
+<p>下表保留仓库原有间章清单。按当前角色的任务记录补漏，第五、六章与间章的条目请分别核对。</p>
+<div class="table-wrap"><table><thead><tr><th>章节</th><th>地图与目标（繁中 / 英文）</th><th>奖励</th></tr></thead><tbody><tr><td class="col-first"><strong>間章</strong></td><td><strong>狼堡</strong>（Wolvenhold）— 击杀 <strong>歐斯溫</strong>（Oswin, the Dread Warden）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>間章</strong></td><td><strong>卡里交匯道</strong>（The Khari Crossing）— 击杀 <strong>艾克提與艾能德</strong>（Akthi and Anundr）</td><td>+2 武器组天赋点</td></tr><tr><td class="col-first"><strong>間章</strong></td><td><strong>狂嗥洞穴</strong>（Howling Caves）— 击杀 <strong>怪異雪獸</strong>（The Abominable Yeti）</td><td>+2 武器组天赋点</td></tr></tbody></table></div>
+<h3 id="sub-5-170">抗性、精魂、生命与功能解锁</h3>
+<div class="table-wrap"><table><thead><tr><th>章节</th><th>地图与目标（繁中 / 英文）</th><th>永久奖励</th></tr></thead><tbody><tr><td class="col-first"><strong>第一章</strong></td><td><strong>皆伐</strong>（Clearfell）— <strong>貝伊拉</strong>（Beira of the Rotten Pack）</td><td><strong>+10% 冰冷抗性</strong></td></tr><tr><td class="col-first"><strong>第一章</strong></td><td><strong>弗雷索恩</strong>（Freythorn）— <strong>迷霧之王</strong>（The King in the Mists）</td><td><strong>+30 精魂</strong>（Spirit）</td></tr><tr><td class="col-first"><strong>第一章</strong></td><td><strong>奧格姆宅第</strong>（Ogham Manor）— <strong>活體儀式．坎德爾馬斯</strong>（Candlemass）</td><td><strong>+20 最大生命</strong></td></tr><tr><td class="col-first"><strong>第二章</strong></td><td><strong>戴斯哈尖塔</strong>（The Spires of Deshar）— <strong>卡洛翰的姊妹</strong>（Sisters of Garukhan）</td><td><strong>+10% 閃電抗性</strong></td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>吉卡尼的機械迷城</strong>（Jiquani&#x27;s Machinarium）— <strong>黑顎</strong>（Blackjaw, the Remnant）</td><td><strong>+10% 火焰抗性</strong></td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>阿札克泥沼</strong>（The Azak Bog）— <strong>沼澤女巫．伊格納杜克</strong>（Ignagduk）</td><td><strong>+30 精魂</strong>（Spirit）</td></tr><tr><td class="col-first"><strong>第三章</strong></td><td><strong>熔火寶庫</strong>（The Molten Vault）— 通关解锁</td><td>解锁 <strong>重鑄台</strong>（Reforging Bench）</td></tr><tr><td class="col-first"><strong>第四章</strong></td><td><strong>悉妮蔻拉之眼</strong>（Eye of Hinekora）— 納瓦莉安息處（Navali&#x27;s Rest）</td><td><strong>最大魔力提高 5%</strong></td></tr><tr><td class="col-first"><strong>間章</strong></td><td><strong>卡里交匯道</strong>（The Khari Crossing）— 熔火神殿（Molten Shrine）</td><td><strong>最大生命提高 5%</strong></td></tr><tr><td class="col-first"><strong>間章</strong></td><td><strong>克里亞村</strong>（Kriar Village）— <strong>萊塔拉</strong>（Lythara, the Wayward Spear）</td><td><strong>+40 精魂</strong>（Spirit）</td></tr></tbody></table></div>
+<h2 id="sec-6">六、繁中／英文术语速查</h2>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>繁中名称</th><th>英文原名</th></tr></thead><tbody><tr><td class="col-first">核心机制</td><td>靈體穿刺／神經毒素</td><td>Spectral Impale / Neurotoxin</td></tr><tr><td class="col-first">刷图与单体</td><td>彈片陷阱／虛無陷阱／群集陷阱</td><td>Shrapnel Trap / Null Trap / Cluster Trap</td></tr><tr><td class="col-first">雷电触发</td><td>飛鏢陷阱／活躍閃電 II／閃電同調</td><td>Dart Traps / Living Lightning II / Lightning Attunement</td></tr><tr><td class="col-first">双防体系</td><td>欺詐面具／光譜守護／鬼魂之舞／風魔舞者</td><td>Subterfuge Mask / Spectral Ward / Ghost Dance / Wind Dancer</td></tr><tr><td class="col-first">Boss 技能</td><td>絕望／應急計畫／拾荒者護板</td><td>Despair / Contingency Plan / Scrap Collector</td></tr><tr><td class="col-first">毕业武器</td><td>傑作陷阱／鍛鐵符文</td><td>Masterwork Trap / Iron Rune</td></tr><tr><td class="col-first">传奇护符</td><td>斧頭之隕（白銀護符）</td><td>The Fall of the Axe (Silver Charm)</td></tr></tbody></table></div>
+      </main>
+
+      <footer class="footer">
+        最近构建同步：2026-12-14 · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
+      </footer>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" alt="放大预览">
+  </div>
+
+<script>
+  function openLightbox(img) {
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function openDrawer() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('drawerBackdrop').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('drawerBackdrop').classList.remove('open');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.getElementById('lightbox').classList.remove('open');
+      closeDrawer();
+    }
+  });
+  function toggleTheme() {
+    const root = document.documentElement;
+    const toLight = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', toLight ? 'light' : 'dark');
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+      const compact = btn.closest('.mobile-bar');
+      btn.textContent = toLight ? (compact ? '🌙 深色' : '🌙 切换深色') : (compact ? '☀️ 浅色' : '☀️ 切换浅色');
+    });
+  }
+
+  // Scroll-spy active section highlighter
+  (function initScrollSpy() {
+    const headings = Array.from(document.querySelectorAll('.content h2[id], .content h3[id]'));
+    const tocLinks = new Map();
+    document.querySelectorAll('.toc-list a[data-toc-id]').forEach((a) => {
+      tocLinks.set(a.getAttribute('data-toc-id'), a);
+    });
+    if (!headings.length) return;
+    let activeId = null;
+    function updateActive() {
+      const offset = 110;
+      let current = headings[0].id;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= offset) {
+          current = h.id;
+        } else {
+          break;
+        }
+      }
+      if (current === activeId) return;
+      if (activeId && tocLinks.has(activeId)) tocLinks.get(activeId).classList.remove('active');
+      activeId = current;
+      const el = tocLinks.get(activeId);
+      if (el) {
+        el.classList.add('active');
+        el.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  })();
+</script>
+</body>
+</html>

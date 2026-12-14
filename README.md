@@ -1,85 +1,65 @@
-﻿<div align="center">
+<div align="center">
 
-# SHADOW · 暗影开荒指南
+# SHADOW · 暗影构筑总览
 
-**两位作者，两条路线。从海滩到剧情毕业。**
+**《流放之路 2》1.0 · 四篇攻略，覆盖剧情开荒、陷阱终局与弓系转型。**
 
 ![Patch](https://img.shields.io/badge/PoE_2-1.0_CoW-d6ad60?style=flat-square)
-[![Pages](https://img.shields.io/badge/GitHub_Pages-Live-67b896?style=flat-square&logo=github)](https://yifuz.github.io/poe2-shadow-guide/)
 ![Language](https://img.shields.io/badge/简中正文-繁中游戏术语-689bd2?style=flat-square)
-![Builds](https://img.shields.io/badge/双流派-收录-a995d0?style=flat-square)
 
-[阅读陷阱流](https://yifuz.github.io/poe2-shadow-guide/) · [阅读匕首流](https://yifuz.github.io/poe2-shadow-guide/dagger.html)
+[陷阱开荒](https://yifuz.github.io/poe2-shadow-guide/index.html) · [终局陷阱](https://yifuz.github.io/poe2-shadow-guide/endgame.html) · [毒氣箭矢](https://yifuz.github.io/poe2-shadow-guide/gas-arrow.html) · [匕首开荒](https://yifuz.github.io/poe2-shadow-guide/dagger.html)
 
 </div>
 
-用简体中文讲清操作，以繁体中文游戏名称搭配英文原名检索。每篇指南都有分阶段连法、装备优先级、天赋路线、高清截图与剧情永久奖励。
+## 选择构筑
 
-## 选择你的开荒路线
+| 攻略 | 定位与核心体验 | 内容入口 | 作者原帖 |
+| :--- | :--- | :--- | :--- |
+| [陷阱开荒](https://yifuz.github.io/poe2-shadow-guide/index.html) | **Fubgun · 潛伏者**。五阶段推剧情，用 **冰凍陷阱** 创造窗口，再用 **震盪陷阱** 打爆发。 | [攻略原稿](guide.md) · [生成页面](index.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide) |
+| [终局陷阱](https://yifuz.github.io/poe2-shadow-guide/endgame.html) | **Fubgun · 潛伏者**。点出 **目標：馬雷葛蘿的工作坊** 后转型，刷图用 **彈片陷阱** 接 **虛無陷阱**，打首领用 **群集陷阱**。 | [攻略原稿](endgame.md) · [生成页面](endgame.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide) |
+| [毒氣箭矢](https://yifuz.github.io/poe2-shadow-guide/gas-arrow.html) | **Fubgun · 潛伏者**。备齐 **希望之火** 与 **憤怒的誕生** 后换弓，用 **火焰行者** 自动引爆毒气。 | [攻略原稿](gas-arrow.md) · [生成页面](gas-arrow.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow) |
+| [匕首开荒](https://yifuz.github.io/poe2-shadow-guide/dagger.html) | **GuyThatDies · 刺客**。1–65 级练习潜行突进、穿刺抽取与双武器组切换。 | [攻略原稿](dagger.md) · [生成页面](dagger.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-daggers-league-starter) |
 
-| | 构筑 A · Fubgun | 构筑 B · GuyThatDies |
-| :--- | :--- | :--- |
-| **路线** | **潛伏者 · 陷阱流** | **刺客 · 匕首流** |
-| **在线阅读** | [打开陷阱攻略 →](https://yifuz.github.io/poe2-shadow-guide/) | [打开匕首攻略 →](https://yifuz.github.io/poe2-shadow-guide/dagger.html) |
-| **核心体验** | 陷阱铺场、冻结爆发，按等级切换技能 | 高机动潜行突进，穿刺与剧毒双武器组切换 |
-| **适合偏好** | 喜欢提前布置、按阶段照表换装 | 喜欢贴身移动，愿意练潜行出手与穿刺抽取 |
-| **维护方式** | 每日自动追踪 Fubgun 原帖同步 | 独立维护 Lv 1–65 匕首路线 |
-| **内容入口** | [guide.md](guide.md) → [index.html](index.html) | [dagger.md](dagger.md) → [dagger.html](dagger.html) |
-| **作者原帖** | [Fubgun / Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide) | [GuyThatDies / Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-daggers-league-starter) |
+> 匕首篇整理自 2026-12-11 的 1.0 上线前理论构筑。46 级底材、第四升及少数新章节译名仍标注待核。
 
-### 新手开荒选哪套？
-
-- **喜欢陷阱节奏**：从 Fubgun 路线开始，按阶段配置冻结与爆发连招。
-- **更在意机动性**：选 GuyThatDies，重点练好“潜行出手 → 叠穿刺 → 抽取施毒”。
-- **还没决定**：先看两篇的阶段总览与操作循环。两位作者对早期体验的判断不同，不宜混用技能、武器与天赋。
-
-> 匕首篇整理自 2026-12-11 的 1.0 上线前理论构筑；46 级新底材、四升选择和少数新章节译名仍标注待核。实装变化以游戏与作者更新为准。
-
-## 先看配置，再进游戏
+## 配置预览
 
 <table>
-<tr><th width="50%">Fubgun · 陷阱成型</th><th width="50%">GuyThatDies · 双武器组匕首</th></tr>
-<tr><td><a href="https://yifuz.github.io/poe2-shadow-guide/"><img src="images/05_skills_lvl_52_plus.png" alt="Fubgun 52 级后技能配置" width="100%"></a></td><td><a href="https://yifuz.github.io/poe2-shadow-guide/dagger.html"><img src="images/dagger/03_skills_lvl_14_51.png" alt="GuyThatDies 14–51 级技能配置" width="100%"></a></td></tr>
-<tr><td>物理陷阱转型与终段连法</td><td>夜刃清图、穿刺叠层与中毒结算</td></tr>
+<tr><th width="50%">陷阱开荒 · 52+ 级</th><th width="50%">终局陷阱 · 双武器组天赋</th></tr>
+<tr><td><a href="index.html"><img src="images/tree_05_lvl_52_concussive.png" alt="52 级后震盪陷阱天赋树" width="100%"></a></td><td><a href="endgame.html"><img src="images/endgame/tree_01_endgame.png" alt="终局陷阱天赋树" width="100%"></a></td></tr>
+<tr><th>毒氣箭矢 · 天赋与珠宝插槽</th><th>匕首开荒 · 14–51 级技能</th></tr>
+<tr><td><a href="gas-arrow.html"><img src="images/gas_arrow/tree_01_gas_arrow.png" alt="毒氣箭矢天赋树" width="100%"></a></td><td><a href="dagger.html"><img src="images/dagger/03_skills_lvl_14_51.png" alt="GuyThatDies 14–51 级技能配置" width="100%"></a></td></tr>
 </table>
 
-## 阅读体验
+页面提供四篇切换、滚动目录、深浅主题、移动抽屉、可放大的天赋图与横向滚动的宽表。正文使用简体中文，关键术语附繁中名称与英文原名。
 
-- **译名可对照**：PoE2DB 1.0 繁中名称、英文原名与游戏官方资源图标；匕首篇附核验入口。
-- **查找够快**：固定目录、滚动高亮、阶段流程卡片、技能图标与显著天赋卡片。
-- **电脑与手机都好读**：深浅主题、移动目录抽屉、截图点击放大、宽表横向滚动。
-- **离线可用**：一键导出内嵌图片的 HTML 与适配打印的 PDF；匕首页可复制商店筛选正则。
-
-## 两套指南，独立构建
+## 独立构建与离线导出
 
 ```text
 poe2-shadow-guide/
-├── guide.md                 # Fubgun 内容，现有每日同步维护
-├── index.html               # Fubgun 在线首页
-├── dagger.md                # GuyThatDies 内容
-├── dagger.html              # GuyThatDies 独立页面
-├── scripts/
-│   ├── build.py             # guide.md → index.html
-│   └── build_dagger.py      # dagger.md → dagger.html
+├── guide.md       → index.html
+├── endgame.md     → endgame.html
+├── gas-arrow.md   → gas-arrow.html
+├── dagger.md      → dagger.html
+├── scripts/        # 四个独立构建器
 ├── images/
-│   ├── 01…07_*.png          # Fubgun 截图
-│   ├── icons/               # 原有图标；匕首构建只读复用
-│   └── dagger/
-│       ├── 01…07_*.png      # 7 张 1440×900 截图
-│       └── icons/           # 匕首新增图标，优先查找
-└── dist/                    # 本地离线导出，不提交 Git
+│   ├── tree_*.png  # 陷阱开荒天赋树
+│   ├── icons/      # 开荒图标与公用资源
+│   ├── endgame/    # 终局天赋树与图标
+│   ├── gas_arrow/  # 毒氣箭矢天赋树与图标
+│   └── dagger/     # 匕首截图与图标
+└── dist/           # 本地离线 HTML 与 PDF
 ```
 
-| 更新对象 | 只编辑 | 在线构建 | 离线导出 |
-| :--- | :--- | :--- | :--- |
-| Fubgun | `guide.md` 与原有素材 | `python scripts/build.py` | `python scripts/build.py --export` |
-| GuyThatDies | `dagger.md` 与 `images/dagger/` | `python scripts/build_dagger.py` | `python scripts/build_dagger.py --export` |
+| 攻略 | 在线构建 | 离线导出 |
+| :--- | :--- | :--- |
+| 陷阱开荒 | `python scripts/build.py` | `python scripts/build.py --export` |
+| 终局陷阱 | `python scripts/build_endgame.py` | `python scripts/build_endgame.py --export` |
+| 毒氣箭矢 | `python scripts/build_gas_arrow.py` | `python scripts/build_gas_arrow.py --export` |
+| 匕首开荒 | `python scripts/build_dagger.py` | `python scripts/build_dagger.py --export` |
 
-两个构建器相互独立，匕首构建不导入或运行 `build.py`，不会写入 `guide.md`、`index.html` 或原有图标。Fubgun 每日同步继续沿用原流程；匕首更新只生成 `dagger.html`，README 仅提供双构筑导航。
-
-常规构建仅需 Python 3.10+；PDF 导出还需脚本可找到本机 Edge / Chrome。匕首离线文件为 `GuyThatDies_PoE2_1.0_暗影匕首开荒攻略.html` 与 `.pdf`，存放于 `dist/`。
+在仓库根目录运行命令。常规构建需要 Python 3.10+，每个构建器读取自己的 Markdown 并写入对应页面，图标按路径复用。离线 HTML 内嵌图片，PDF 由本机 Edge 或 Chrome 生成，导出产物位于 `dist/`。
 
 ---
 
-攻略原作归 **Fubgun / GuyThatDies**；截图来源为对应 Mobalytics 构筑。游戏名称与美术资源归原权利人，译名及图标参考 [流亡 2 编年史 · PoE2DB](https://poe2db.tw/tw/)。本仓库为中文整理与阅读页面。
-
+攻略原作归 **Fubgun / GuyThatDies**，截图来自对应 Mobalytics 构筑。游戏名称与美术资源归原权利人。译名与图标参考 [流亡 2 編年史 · PoE2DB](https://poe2db.tw/tw/)。

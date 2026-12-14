@@ -415,7 +415,24 @@ def render_sidebar_toc(toc_items: list[tuple[int, str, str]]) -> str:
     return "\n".join(parts)
 
 
-def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark") -> str:
+def render_build_switch(offline: bool) -> str:
+    guides = [
+        ("index.html", "陷阱开荒", "Fubgun"),
+        ("endgame.html", "终局陷阱", "Fubgun"),
+        ("gas-arrow.html", "毒氣箭矢", "Fubgun"),
+        ("dagger.html", "匕首开荒", "GuyThatDies"),
+    ]
+    prefix = "../" if offline else ""
+    links = []
+    for filename, label, author in guides:
+        current = filename == INDEX_OUT.name
+        href = "#top" if current and offline else f"{prefix}{filename}"
+        current_attr = ' aria-current="page"' if current else ""
+        links.append(f'<a href="{href}"{current_attr}>{label} <small>({author})</small></a>')
+    return '<nav class="build-switch" aria-label="切换暗影构筑">' + "".join(links) + "</nav>"
+
+
+def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark", offline: bool = False) -> str:
     updated_at = datetime.now().strftime("%Y-%m-%d")
     toc_html = render_sidebar_toc(toc_items)
     return f"""<!DOCTYPE html>
@@ -1129,13 +1146,44 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
     hr {{ margin: 12px 0; }}
   }}
 
-  .switch-guide {{ display:block; padding:7px 10px; border:1px solid var(--border); border-radius:20px; margin:10px 0; font-size:12px; }}
   .code-box {{ position:relative; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; margin:16px 0; }}
   pre {{ overflow:auto; padding:42px 20px 20px; margin:0; white-space:pre; }}
   pre code {{ font-family:Consolas,monospace; font-size:14px; color:var(--strong); }}
   .copy-btn {{ position:absolute; top:8px; right:10px; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:6px; cursor:pointer; }}
   .notable-name,.notable-en {{ overflow-wrap:anywhere; }}
   @media print {{ .copy-btn {{ display:none; }} .notable-grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
+
+  .build-switch {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px 0;
+  }}
+  .build-switch a {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1.2;
+  }}
+  .build-switch small {{ font-size: 10px; opacity: .85; }}
+  .build-switch a:hover,
+  .build-switch a:focus-visible,
+  .build-switch a[aria-current="page"] {{
+    border-color: var(--accent);
+    color: var(--accent);
+  }}
+  .build-switch a[aria-current="page"] {{ background: var(--surface-2); font-weight: 700; }}
+  @media print {{ .build-switch {{ display: none !important; }} }}
 </style>
 </head>
 <body id="top">
@@ -1152,7 +1200,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
       <div class="sidebar-head">
         <div class="sidebar-brand">PoE 2 · 1.0 暗影开荒</div>
         <div class="sidebar-sub">GuyThatDies 刺客匕首流 · 章节目录</div>
-        <a class="switch-guide" href="./">← 切换至 Fubgun 陷阱流</a>
+        {render_build_switch(offline)}
         <div class="sidebar-actions">
           <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 切换浅色</button>
         </div>
@@ -1291,14 +1339,14 @@ def main():
         DIST_DIR.mkdir(parents=True, exist_ok=True)
         standalone_body, standalone_toc = parse_markdown(md_text, embed_base64=True)
         standalone_html = DIST_DIR / "GuyThatDies_PoE2_1.0_暗影匕首开荒攻略.html"
-        standalone_html.write_text(build_html(standalone_body, standalone_toc, default_theme="dark"), encoding="utf-8")
+        standalone_html.write_text(build_html(standalone_body, standalone_toc, default_theme="dark", offline=True), encoding="utf-8")
         print(f"Exported standalone HTML: {standalone_html} ({standalone_html.stat().st_size / 1024:.1f} KB)")
 
         edge = next((p for p in EDGE_CANDIDATES if p.exists()), None)
         if edge:
             print_tmp = DIST_DIR / "_dagger_print_tmp.html"
             pdf_out = DIST_DIR / "GuyThatDies_PoE2_1.0_暗影匕首开荒攻略.pdf"
-            print_tmp.write_text(build_html(standalone_body, standalone_toc, default_theme="light"), encoding="utf-8")
+            print_tmp.write_text(build_html(standalone_body, standalone_toc, default_theme="light", offline=True), encoding="utf-8")
             try:
                 res = subprocess.run(
                     [

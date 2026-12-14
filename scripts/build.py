@@ -81,6 +81,7 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("和諧殘跡 II", "harmonic_remnants_2", "support"),
     ("和諧殘跡", "harmonic_remnants_2", "support"),
     ("混沌同調", "chaos_attunement", "support"),
+    ("冰冷同調", "cold_attunement", "support"),
     ("強效詛咒", "heightened_curse", "support"),
     ("效率 II", "efficiency_2", "support"),
     ("效率 I", "efficiency_2", "support"),
@@ -200,6 +201,12 @@ def inline_md(text: str, embed_base64: bool = False) -> str:
         r'<a href="\2" target="_blank" rel="noopener">\1</a>',
         text,
     )
+    prefix = "../" if embed_base64 else ""
+    text = re.sub(
+        r'\[([^\]]+)\]\(([\w-]+\.html)\)',
+        rf'<a href="{prefix}\2">\1</a>',
+        text,
+    )
     # Inline code `...`
     text = re.sub(r'`([^`]+)`', r'<span class="badge-order">\1</span>', text)
     # Italic *...*
@@ -217,7 +224,7 @@ def render_roadmap(embed_base64: bool) -> str:
         ("Lv 6–14", "碎冰成型", ["冰凍陷阱", "震盪陷阱"], "冻结目标 + 震盪碎冰高爆发"),
         ("Lv 15–30", "16 级质变", ["冰凍印記", "元素要害", "火焰陷阱"], "16 级做 6 词 2 孔甕陷阱"),
         ("Lv 31–51", "二升核爆", ["飛鏢陷阱", "引爆"], "潜行 30 闇影引爆 + 飛鏢自動引刺"),
-        ("Lv 52+", "双路线可选", ["群集陷阱", "虛無陷阱", "震盪陷阱"], "群集穿刺流 或 震盪碎冰流"),
+        ("Lv 52+", "震盪陷阱流", ["震盪陷阱", "虛無陷阱", "引爆"], "冻住后引爆，通关并点出工作坊后转终局"),
     ]
     cards = []
     for idx, (lvl, title, skills, desc) in enumerate(steps):
@@ -341,13 +348,12 @@ TOC_SHORT_MAP = {
     "1. 关键武器升级节点（最重要！）": "武器升级节点",
     "2. 各部位词缀优先级与参考底材": "词缀与底材",
     "3. 符文、抗性与拆解/卖店建议": "符文与拆解",
-    "三、分阶段技能连法与实战手法（6 个完整阶段）": "三、分阶段技能",
+    "三、分阶段技能连法与实战手法（5 个阶段）": "三、分阶段技能",
     "阶段 1：1–5 级（海滩起步 → 第一章前期）": "1–5 级 · 起步",
     "阶段 2：6–14 级（解锁震盪陷阱，进入碎冰爆发期）": "6–14 级 · 震盪碎冰",
     "阶段 3：15–30 级（16 级换甕陷阱 + 补元素要害 / 冰凍印記 / 火焰陷阱）": "15–30 级 · 16级甕陷阱",
     "阶段 4：31–51 级（二升飛鏢陷阱联动 + 闇影引爆核爆）": "31–51 级 · 引爆联动",
-    "阶段 5A：52+ 级 · 群集陷阱流（Cluster，物理穿刺感电转型）": "52+ · 群集陷阱流",
-    "阶段 5B：52+ 级 · 震盪陷阱流（Concussive，碎冰引爆备选路线）": "52+ · 震盪陷阱流",
+    "阶段 5：52+ 级（震盪陷阱流）": "52+ · 震盪陷阱流",
     "四、潛伏者昇華顺序与全阶段天赋树": "四、昇華与天赋",
     "1. 潛伏者（Infiltrator）昇華点法顺序": "昇華点",
     "2. 属性点分配原则": "属性点",
@@ -563,7 +569,24 @@ def render_sidebar_toc(toc_items: list[tuple[int, str, str]]) -> str:
     return "\n".join(parts)
 
 
-def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark") -> str:
+def render_build_switch(offline: bool) -> str:
+    guides = [
+        ("index.html", "陷阱开荒", "Fubgun"),
+        ("endgame.html", "终局陷阱", "Fubgun"),
+        ("gas-arrow.html", "毒氣箭矢", "Fubgun"),
+        ("dagger.html", "匕首开荒", "GuyThatDies"),
+    ]
+    prefix = "../" if offline else ""
+    links = []
+    for filename, label, author in guides:
+        current = filename == INDEX_OUT.name
+        href = "#top" if current and offline else f"{prefix}{filename}"
+        current_attr = ' aria-current="page"' if current else ""
+        links.append(f'<a href="{href}"{current_attr}>{label} <small>({author})</small></a>')
+    return '<nav class="build-switch" aria-label="切换暗影构筑">' + "".join(links) + "</nav>"
+
+
+def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark", offline: bool = False) -> str:
     updated_at = datetime.now().strftime("%Y-%m-%d")
     toc_html = render_sidebar_toc(toc_items)
     return f"""<!DOCTYPE html>
@@ -1347,6 +1370,38 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
     .callout, .combo-box {{ padding: 8px 11px; margin: 8px 0 10px; font-size: 11px; }}
     hr {{ margin: 12px 0; }}
   }}
+
+  .build-switch {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 12px 0;
+  }}
+  .build-switch a {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1.2;
+  }}
+  .build-switch small {{ font-size: 10px; opacity: .85; }}
+  .build-switch a:hover,
+  .build-switch a:focus-visible,
+  .build-switch a[aria-current="page"] {{
+    border-color: var(--accent);
+    color: var(--accent);
+  }}
+  .build-switch a[aria-current="page"] {{ background: var(--surface-2); font-weight: 700; }}
+  @media print {{ .build-switch {{ display: none !important; }} }}
 </style>
 </head>
 <body id="top">
@@ -1363,6 +1418,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
       <div class="sidebar-head">
         <div class="sidebar-brand">PoE 2 · 1.0 暗影开荒</div>
         <div class="sidebar-sub">Fubgun 潛伏者陷阱流 · 章节目录</div>
+        {render_build_switch(offline)}
         <div class="sidebar-actions">
           <button class="theme-btn" onclick="toggleTheme()" data-theme-btn>☀️ 切换浅色</button>
         </div>
@@ -1495,14 +1551,14 @@ def main():
         DIST_DIR.mkdir(parents=True, exist_ok=True)
         standalone_body, standalone_toc = parse_markdown(md_text, embed_base64=True)
         standalone_html = DIST_DIR / "Fubgun_PoE2_1.0_暗影开荒攻略.html"
-        standalone_html.write_text(build_html(standalone_body, standalone_toc, default_theme="dark"), encoding="utf-8")
+        standalone_html.write_text(build_html(standalone_body, standalone_toc, default_theme="dark", offline=True), encoding="utf-8")
         print(f"Exported standalone HTML: {standalone_html} ({standalone_html.stat().st_size / 1024:.1f} KB)")
 
         edge = next((p for p in EDGE_CANDIDATES if p.exists()), None)
         if edge:
             print_tmp = DIST_DIR / "_print_tmp.html"
             pdf_out = DIST_DIR / "Fubgun_PoE2_1.0_暗影开荒攻略.pdf"
-            print_tmp.write_text(build_html(standalone_body, standalone_toc, default_theme="light"), encoding="utf-8")
+            print_tmp.write_text(build_html(standalone_body, standalone_toc, default_theme="light", offline=True), encoding="utf-8")
             try:
                 res = subprocess.run(
                     [
