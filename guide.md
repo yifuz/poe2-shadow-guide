@@ -1,11 +1,11 @@
 # Fubgun《流放之路 2》1.0 暗影开荒完整攻略（简中正文 · 繁中游戏术语）
 
 > [!IMPORTANT]
-> **版本与最新同步说明（同步日期：2026-12-14）**
+> **版本与最新同步说明（同步日期：2026-12-15）**
 > - **适用版本**：*Path of Exile 2* 1.0（Conquerors of Wraeclast）
 > - **职业 / 昇華**：**暗影刺客**（Shadow） → **潛伏者**（Infiltrator）
-> - **原帖来源**：[Fubgun Mobalytics 暗影开荒攻略](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide)（原帖更新于 2026-12-12）
-> - **角色**：FubgunShadow（92 **潛伏者** / Infiltrator）
+> - **原帖来源**：[Fubgun Mobalytics 暗影开荒攻略](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide)（原帖更新于 2026-12-14）
+> - **角色**：FubgunShadow（95 **潛伏者** / Infiltrator）
 > - **视频**：[Fubgun 陷阱开荒视频](https://www.youtube.com/watch?v=B0ZDPKvdfjo)
 > - **终局转型直达**：[本站 Fubgun 终局构筑](endgame.html) · [Mobalytics 原帖](https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide)。剧情通关且取得 6 点昇華、点出 **目標：馬雷葛蘿的工作坊**（Target: Maligaro's Workshop）后直接转型。
 > - **开荒过滤器（点击 Follow 订阅）**：[Fubgun 1.0 Leveling Filter](https://www.pathofexile.com/item-filter/LNrnWKcB)
@@ -221,7 +221,7 @@ flowchart LR
 ### 3. 全阶段天赋树走线图与核心显著天赋
 
 > [!NOTE]
-> 以下是 12 月 14 日同步的五阶段天赋树截图。点击图片可放大查看连线。双武器组天赋（Set 1 / Set 2）从 **15–30 级**开始启用。
+> 以下是五阶段天赋树总览截图（点击图片可放大）。**若截图小点看不清，可直接点每张图下方的 Mobalytics 原帖变体链接**，滑到 Passive Tree 区块后点击右上角全屏按钮即可任意缩放查看每个小天赋。双武器组天赋（Set 1 / Set 2）从 **15–30 级**开始启用。
 
 #### 3.1 前期起步（Lv 1–5，主干 7 点）
 
@@ -229,11 +229,15 @@ flowchart LR
 
 ![Lv 1–5 起步天赋与一升中心盘](images/tree_01_lvl_1_5.png)
 
+> 🔍 **看不清小点？** [直达 Mobalytics 原帖查看 Lv 1–5 交互式天赋树（可缩放/全屏）↗](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide)
+
 #### 3.2 碎冰成型（Lv 6–14，主干 16 点）
 
 - 接着补 **連續攻擊**（Concussive Attack）和 **審慎計畫**（Careful Planning），兼顾攻击伤害、技能速度与冷却恢复。
 
 ![Lv 6–14 碎冰成型天赋树](images/tree_02_lvl_6_14.png)
+
+> 🔍 **看不清小点？** [直达 Mobalytics 原帖查看 Lv 6–14 交互式天赋树（可缩放/全屏）↗](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C1)
 
 #### 3.3 中期发力（Lv 15–30，主干 38 点 + 武器组 1：6 点 / 武器组 2：4 点）
 
@@ -243,6 +247,8 @@ flowchart LR
 
 ![Lv 15–30 完整天赋树与双武器组分支](images/tree_03_lvl_15_30.png)
 
+> 🔍 **看不清小点？** [直达 Mobalytics 原帖查看 Lv 15–30 交互式天赋树（可缩放/全屏）↗](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C2)
+
 #### 3.4 中后期成型（Lv 31–51，主干 61 点 + 武器组 1/2 + 4 点昇華）
 
 - **新增主干核心**：**眩旋橫掃**（Dizzying Sweep）、**破壞裝置**（Devastating Devices，破潜行触发陷阱超高重新武装几率）、**巧妙構築**（Clever Construction，陷阱技能等级 +1 & 陷阱上限 +1）、**狂亂延伸**（Frantic Reach）、**凋落尖刺**（Blighted Barbs）
@@ -250,12 +256,16 @@ flowchart LR
 
 ![Lv 31–51 完整天赋树与二升中心盘](images/tree_04_lvl_31_51.png)
 
+> 🔍 **看不清小点？** [直达 Mobalytics 原帖查看 Lv 31–51 交互式天赋树（可缩放/全屏）↗](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C3)
+
 #### 3.5 后期成型：Lv 52+ 震盪陷阱流（主干 89 点 + 武器组 1/2 全满 24 点 + 6 点昇華）
 
 向上补齐冻结增伤、冰抗处理与曝晒效果。
 - **新增核心**：**十重打擊**（Tenfold Attacks）、**如履薄冰**（Thin Ice，对冰冻敌人击中伤害 +50%）、**厚重冰霜**（Heavy Frost，击中无视冰冻敌人非负元素抗性）、**剝離防禦**（Stripped Defences，曝晒额外降抗 5%）、**過度曝曬**（Overexposure，曝晒效果 +40%）、**致盲打擊**（Blinding Strike）
 
 ![Lv 52+ 震盪陷阱流完整天赋树与三升中心盘](images/tree_05_lvl_52_concussive.png)
+
+> 🔍 **看不清小点？** [直达 Mobalytics 原帖查看 Lv 52+ 震盪流交互式天赋树（可缩放/全屏）↗](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide?ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C5)
 
 ---
 

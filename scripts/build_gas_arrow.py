@@ -100,6 +100,9 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("剝離防禦", "pas_elem_damage", "passive"),
     ("過度曝曬", "pas_elem_damage", "passive"),
     ("磨礪之刃", "honed_blade", "passive"),
+    ("加速", "pas_acceleration", "passive"),
+    ("無形", "pas_immaterial", "passive"),
+    ("狂亂延伸", "pas_attack_aoe", "passive"),
 ]
 
 
