@@ -22,6 +22,8 @@ EDGE_CANDIDATES = [
 # Mapping from exact Traditional Chinese in-game names to (icon_stem, kind)
 # kind: "skill" | "support" | "ascendancy" | "passive"
 ICON_SPECS: list[tuple[str, str, str]] = [
+    ("元素匯流", "elemental_conflux", "skill"),
+    ("冰牆", "frost_wall", "skill"),
     ("鬼魂之舞", "ghost_dance", "skill"),
     ("毒氣箭矢", "gas_arrow", "skill"),
     ("燃焰漩渦", "blazing_vortex", "skill"),
@@ -35,8 +37,20 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("元素要害", "elemental_weakness", "skill"),
     ("震盪陷阱", "concussive_trap", "skill"),
     ("冰凍陷阱", "freezing_trap", "skill"),
+    ("詛咒地面", "cursed_ground", "support"),
+    ("沃拉娜的圍攻", "voranas_siege", "support"),
+    ("她的宣告", "her_declaration", "support"),
+    ("處刑 III", "execute_3", "support"),
+    ("極惡打擊 I", "direstrike_1", "support"),
+    ("極惡打擊 II", "direstrike_2", "support"),
+    ("神使之心", "seraphs_heart", "support"),
+    ("阿茲里的共融", "atziris_communion", "support"),
+    ("卡莉莎的漸強", "kalisas_crescendo", "support"),
+    ("秘能爆發", "spell_cascade", "support"),
     ("火焰同調", "fire_attunement", "support"),
     ("遠程射擊 II", "longshot_2", "support"),
+    ("近身戰 II", "close_combat_2", "support"),
+    ("範圍擴大 II", "magnified_area_2", "support"),
     ("冷卻時間恢復 I", "cooldown_recovery_1", "support"),
     ("冷卻時間恢復 II", "cooldown_recovery_2", "support"),
     ("多重射擊 II", "multishot_2", "support"),
@@ -63,11 +77,18 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("元素武裝 II", "elemental_armament_2", "support"),
     ("強力曝曬", "potent_exposure", "support"),
     ("隱匿", "conceal", "support"),
+    ("偷取視覺", "asc_stolen_sight", "ascendancy"),
     ("目標：卡迪根的熔爐", "asc_cadigans_forge", "ascendancy"),
     ("不留痕跡", "asc_leave_no_trace", "ascendancy"),
     ("卡迪根的巨作", "asc_cadigans_masterwork", "ascendancy"),
     ("專業規劃", "asc_expert_planning", "ascendancy"),
     ("宏偉劫盜", "asc_grand_heist", "ascendancy"),
+    ("羽毛箭羽", "pas_feathered_fletching", "passive"),
+    ("干擾目標", "pas_distracted_target", "passive"),
+    ("混亂攻擊", "pas_disorientation", "passive"),
+    ("換腦化學", "pas_altered_brain_chemistry", "passive"),
+    ("狂亂揮擊", "pas_frantic_swings", "passive"),
+    ("澤洛克之贈", "pas_zarokhs_gift", "passive"),
     ("欺詐面具", "pas_subterfuge_mask", "passive"),
     ("敏捷演替", "pas_agile_succession", "passive"),
     ("光譜守護", "pas_spectral_ward", "passive"),
@@ -103,6 +124,7 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("加速", "pas_acceleration", "passive"),
     ("無形", "pas_immaterial", "passive"),
     ("狂亂延伸", "pas_attack_aoe", "passive"),
+    ("逃逸速度", "pas_escape_velocity", "passive"),
 ]
 
 
@@ -200,10 +222,9 @@ def inline_md(text: str, embed_base64: bool = False) -> str:
 
 def render_roadmap(embed_base64: bool) -> str:
     steps = [
-        ('开荒', '陷阱升级', ['冰凍陷阱', '震盪陷阱'], '先用低造价陷阱通关'),
-        ('转型', '绑定传奇弓鞋', ['燃焰漩渦', '火焰行者'], '收齐希望之火与憤怒的誕生'),
-        ('武器组 2', '施加减益', ['寒霜爆', '元素要害'], '双持砥鋒匕首挂曝晒与诅咒'),
-        ('武器组 1', '射击与引爆', ['毒氣箭矢', '燃焰漩渦'], '用火焰行者自动引爆'),
+        ('阶段 A · Starter', '起步版', ['毒氣箭矢', '火焰行者'], '希望之火配憤怒的誕生，双匕首挂减益'),
+        ('阶段 B · Endgame', '终局双弓版', ['燃焰漩渦', '沃拉娜的圍攻'], '双弓双穿心，務實主義配貝伊拉的悲痛'),
+        ('阶段 C · Uber endgame', '终极低血版', ['元素匯流', '阿茲里的共融', '冰牆'], '240 精魂，低血连法与冰牆起手'),
     ]
     cards = []
     for idx, (lvl, title, skills, desc) in enumerate(steps):
@@ -485,14 +506,14 @@ def render_build_switch(offline: bool) -> str:
 
 
 def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_theme: str = "dark", offline: bool = False) -> str:
-    updated_at = datetime.now().strftime("%Y-%m-%d")
+    built_at = datetime.now().strftime("%Y-%m-%d")
     toc_html = render_sidebar_toc(toc_items)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="{default_theme}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fubgun《流放之路 2》1.0 暗影毒氣箭矢攻略</title>
+<title>Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略</title>
 <style>
   :root {{
     --bg: #111318;
@@ -1274,7 +1295,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
         {toc_html}
       </nav>
       <div class="sidebar-foot">
-        <span>同步：{updated_at}</span>
+        <span>构建：{built_at}</span>
         <a href="#top" onclick="closeDrawer()">↑ 回到顶部</a>
       </div>
     </aside>
@@ -1286,8 +1307,8 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
           <span class="tag">暗影刺客 · 潛伏者毒氣箭矢</span>
           <span class="tag">简中正文 · 繁中游戏术语</span>
         </div>
-        <h1>Fubgun《流放之路 2》1.0 暗影毒氣箭矢攻略</h1>
-        <p class="hero-sub">火焰行者自动引爆 · 弓与双匕首切组 · 3 个珠宝插槽</p>
+        <h1>Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略</h1>
+        <p class="hero-sub">2026-12-16 三阶进阶 · Starter 起步 → Endgame 双弓 → Uber endgame 低血</p>
       </header>
 
       <main class="content">
@@ -1295,7 +1316,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
       </main>
 
       <footer class="footer">
-        最近构建同步：{updated_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/gas-arrow-shadow" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
+        构建日期：{built_at} · 攻略原作：<a href="https://mobalytics.gg/poe-2/builds/gas-arrow-shadow" target="_blank" rel="noopener">Fubgun on Mobalytics</a> · 繁中译名与图标参考：<a href="https://poe2db.tw/tw" target="_blank" rel="noopener">PoE2DB</a>
       </footer>
     </div>
   </div>
