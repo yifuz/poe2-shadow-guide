@@ -223,8 +223,8 @@ def inline_md(text: str, embed_base64: bool = False) -> str:
 def render_roadmap(embed_base64: bool) -> str:
     steps = [
         ('阶段 A · Starter', '起步版', ['毒氣箭矢', '火焰行者'], '希望之火配憤怒的誕生，双匕首挂减益'),
-        ('阶段 B · Endgame', '终局双弓版', ['燃焰漩渦', '沃拉娜的圍攻'], '双弓双穿心，務實主義配貝伊拉的悲痛'),
-        ('阶段 C · Uber endgame', '终极低血版', ['元素匯流', '阿茲里的共融', '冰牆'], '240 精魂，低血连法与冰牆起手'),
+        ('阶段 B · Endgame', '终局双弓版', ['燃焰漩渦', '沃拉娜的圍攻'], '双弓配稀有灌注箭袋，務實主義配貝伊拉的悲痛'),
+        ('阶段 C · Uber endgame', '终极低血版', ['元素匯流', '阿茲里的共融'], '240 精魂，低血增伤配高投射物速度灌注箭袋'),
     ]
     cards = []
     for idx, (lvl, title, skills, desc) in enumerate(steps):
@@ -1308,7 +1308,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
           <span class="tag">简中正文 · 繁中游戏术语</span>
         </div>
         <h1>Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略</h1>
-        <p class="hero-sub">2026-12-16 三阶进阶 · Starter 起步 → Endgame 双弓 → Uber endgame 低血</p>
+        <p class="hero-sub">2026-12-17 三阶配置 · Starter 弓鞋自动引爆 → Endgame 双弓稀有箭袋 → Uber endgame 低血高配</p>
       </header>
 
       <main class="content">
