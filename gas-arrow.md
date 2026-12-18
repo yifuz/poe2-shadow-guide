@@ -1,7 +1,7 @@
 # Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略
 
 > [!IMPORTANT]
-> - **同步日期 / 原帖更新**：2026-12-17 · 1.0 CoW · [Mobalytics 原帖](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow) · [Fubgun 实战视频](https://www.youtube.com/watch?v=zhEqJPoNNBs)
+> - **同步日期 / 原帖更新**：2026-12-18 · 1.0 CoW · [Mobalytics 原帖](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow) · [Fubgun 实战视频](https://www.youtube.com/watch?v=zhEqJPoNNBs)
 > - **参考角色**：FubgunShadow（97 级 **潛伏者** / Infiltrator）。
 > - **转型入口**：剧情阶段可走[陷阱开荒](index.html)，需要继续用陷阱打终局时看[终局陷阱](endgame.html)。备齐 Starter 的引爆装备后即可转弓。
 > - **Fubgun 提示**：约 60 级打到第五章时，只要拿到并能装备 **希望之火**（The Flame of Hope），就可以提前转型。
@@ -10,14 +10,14 @@
 
 ```mermaid
 flowchart LR
-    A["Starter · 弓鞋自动引爆"] --> B["Endgame · 双弓稀有箭袋"] --> C["Uber endgame · 低血高配"]
+    A["Starter · 弓鞋自动引爆"] --> B["Endgame · 双弓稀有箭袋"] --> C["Uber endgame · 低血弓杖"]
 ```
 
 | 阶段 | 武器组 | 入场条件与升级方向 |
 | :--- | :--- | :--- |
 | **A · Starter 起步版** | 组 1 **希望之火**（The Flame of Hope）配稀有箭袋、**穿心**（Drillneck）或 **卡迪羅的詭計**（Cadiro's Gambit）；组 2 双持高攻速、高智慧 **砥鋒匕首**（Honed Dagger）。 | **憤怒的誕生**（Birth of Fury）赋予 **火焰行者**（Flamewalker），随走位自动引爆毒气。规划器精魂预算 180。 |
 | **B · Endgame 终局双弓版** | 组 1 **狂戰者之弓**（Warmonger Bow）＋高词缀稀有 **灌注箭袋**（Primed Quiver），也可用 **卡迪羅的詭計**。组 2 用 **希望之火**，规划器暂留 **穿心**。 | 双组达到 **67 力 / 157 敏 / 115 智** 的配装基线。换 **務實主義**（Pragmatism）、**獵首**（Headhunter）与 **絲克瑪便鞋**（Sekhema Sandals），用 **貝伊拉的悲痛**（Beira's Anguish）接管自动点燃，项链涂油 **澤洛克之贈**（Zarokh's Gift）。精魂预算 180。 |
-| **C · Uber endgame 终极低血版** | 组 1 **狂戰者之弓**＋高投射物速度稀有 **灌注箭袋**。组 2 仅装备 **希望之火**，副手留空。 | 极高造价。**元素匯流**（Elemental Conflux）＋**阿茲里的共融**（Atziri's Communion）强制绑定，用于低血增伤。其他血脉和特殊辅助可按预算选配。精魂预算 240，配置 5 颗珠宝，详见低血版珠宝表和致盲条件。原作者称这套样装伤害约为上一档的两倍。 |
+| **C · Uber endgame 终极低血版** | 通过基石 **秘能箭術**（Arcane Archery）实现弓＋副手法杖。组 1 **狂戰者之弓**＋传奇法杖 **符文探求者之喚**（Runeseeker's Call，**符文尖叉**）。组 2 **希望之火**＋高曝晒和诅咒效果的稀有 **單挑法杖**（Dueling Wand）。 | 极高造价。**元素匯流**（Elemental Conflux）＋**阿茲里的共融**（Atziri's Communion）强制绑定，用于低血增伤。其他血脉和特殊辅助可按预算选配。精魂预算 240，配置 5 颗珠宝，详见低血版珠宝表和致盲条件。原作者称这套样装伤害约为上一档的两倍。 |
 
 ## 二、共通机制与潛伏者 8/8 昇華
 
@@ -239,23 +239,24 @@ flowchart LR
 > [!CAUTION]
 > 升级低血版前备齐 **元素匯流**＋**阿茲里的共融**，这是原作者列出的强制绑定。其他血脉与特殊辅助按预算选配。伤害翻倍是 Fubgun 对其样装的描述。
 
-### 装备优先级与 11 个已装备部位
+### 装备优先级与 12 个已装备部位
 
 | 顺序 | 部位与底材 | 重点词缀与符文 |
 | :--- | :--- | :--- |
 | 1 | 头盔 · **先祖頭冠**（Ancestral Tiara） | 样装 528 ES，18% 护甲／闪避／ES 符文；高 ES、魔力、冰抗、火抗、稀有度。 |
 | 2 | 组 1 主手 · **狂戰者之弓**（Warmonger Bow） | 26 品质、已腐化，两颗 20% 物伤符文。闪电／物理点伤、百分比物伤、攻速、攻击技能 +2、暴击率。 |
 | 3 | 组 2 主手 · **希望之火**（The Flame of Hope） | 5% 攻速符文，装备样例赋予 12 级 **燃焰漩渦**；技能页的成型配置显示 20 级。 |
-| 5 | 左戒 · **黃玉戒指**（Topaz Ring） | 攻击附加火焰及闪电伤害、稀有度、火抗、智慧。 |
-| 6 | 右戒 · **紫晶戒指**（Amethyst Ring） | 攻击附加冰冷及火焰伤害、稀有度、冰抗及闪抗。 |
-| 7 | 项链 · **日耀項鍊**（Solar Amulet） | 隐含 +10–15 精魂，涂油 **澤洛克之贈**。百分比 ES、百分比护甲、+43–46 精魂、全属性、全元素抗性、投射物技能 +3。 |
-| 8 | 胸甲 · **務實主義**（Pragmatism） | 样装 1294 护甲／1179 闪避，12% 稀有度符文与 20% 护甲／闪避／ES 符文。 |
-| 9 | 手套 · **宏偉護腕**（Grand Bracers） | 样装 186 闪避，+22% 火抗符文。攻击附加火焰、闪电、物理三种点伤，补冰抗、敏捷、稀有度。 |
-| 10 | 腰带 · **獵首**（Headhunter） | 原帖为腐化样品。 |
-| 11 | 鞋 · **絲克瑪便鞋**（Sekhema Sandals） | 样装 315 ES，5% 移速符文。35% 移速、高 ES、智慧、稀有度、闪抗。 |
-| 11 | 组 1 副手 · 稀有 **灌注箭袋**（Primed Quiver） | 隐含 7–10% 攻速。攻击附加 (1–4) 至 (60–71) 闪电伤害、41–45% 弓技能伤害、36–40% 投射物速度、+34–36 敏捷、14–16% 攻速、所有投射物技能等级 +1。 |
+| 4 | 左戒 · **黃玉戒指**（Topaz Ring） | 攻击附加火焰及闪电伤害、稀有度、火抗、智慧。 |
+| 5 | 右戒 · **紫晶戒指**（Amethyst Ring） | 攻击附加冰冷及火焰伤害、稀有度、冰抗及闪抗。 |
+| 6 | 项链 · **日耀項鍊**（Solar Amulet） | 隐含 +10–15 精魂，涂油 **澤洛克之贈**。百分比 ES、百分比护甲、+43–46 精魂、全属性、全元素抗性、投射物技能 +3。 |
+| 7 | 胸甲 · **務實主義**（Pragmatism） | 样装 1294 护甲／1179 闪避，12% 稀有度符文与 20% 护甲／闪避／ES 符文。 |
+| 8 | 手套 · **宏偉護腕**（Grand Bracers） | 样装 186 闪避，+22% 火抗符文。攻击附加火焰、闪电、物理三种点伤，补冰抗、敏捷、稀有度。 |
+| 9 | 腰带 · **獵首**（Headhunter） | 原帖为腐化样品。 |
+| 10 | 鞋 · **絲克瑪便鞋**（Sekhema Sandals） | 样装 315 ES，5% 移速符文。35% 移速、高 ES、智慧、稀有度、闪抗。 |
+| 11 | 组 1 副手 · **符文探求者之喚**（Runeseeker's Call，**符文尖叉** / Runic Fork） | 需求 65 级 / 114 智慧。5 个镶孔，只能镶嵌符文，镶嵌符文效果提高 100%，抵消 **秘能箭術** 对符文加成降低 50% 的惩罚。自带 7% 伤害作为额外全元素伤害，赋予 15 级 **群星回應**（The Stars Answer）。样装镶嵌 1 颗 **完美暴風符文**（18% 额外闪电伤害）和 4 颗 **完美冰川符文**（每颗 18% 额外冰霜伤害）。 |
+| 12 | 组 2 副手 · **單挑法杖**（Dueling Wand） | 需求 61 级 / 108 智慧。赋予 **法術回音**（Spellslinger）。词缀找 **+4 所有冰霜法術技能等級**、**41–55% 曝曬效果提高**、**19–25% 詛咒效果提高**，用于放大组 2 **寒霜爆**与**元素要害**的减抗收益。 |
 
-原帖建议组 1 使用高词缀稀有箭袋或 **卡迪羅的詭計**（Cadiro's Gambit）。组 2 仅装备 **希望之火**，副手留空。
+原帖目前推荐 **符文探求者之喚**作为最高伤害选择，可稳定触发冰冻和感电，吃满 **駕馭元素**的增伤。预算不足时，组 1 仍可用稀有箭袋或 **卡迪羅的詭計**（Cadiro's Gambit）。
 
 ### 护符与 5 颗珠宝
 
@@ -293,15 +294,15 @@ flowchart LR
 | **元素要害**（Elemental Weakness） | 组 2 · 降抗 · 19 级 | **效率 II**（Efficiency II）<br>**延長持續時間 II**（Prolonged Duration II）<br>**強效詛咒**（Heightened Curse）<br>**詛咒地面**（Cursed Ground）<br>**卡莉莎的漸強**（Kalisa's Crescendo） |
 | **寒霜爆**（Frost Bomb） | 组 2 · 曝晒 · 19 级 | **強力曝曬**（Potent Exposure）<br>**延長持續時間 II**（Prolonged Duration II）<br>**範圍擴大 II**（Magnified Area II） |
 
-### 天赋树与 32 个显著天赋
+### 天赋树与 32 个显著天赋与基石
 
-**主干剩余 4/123 · 组 1：23/24（剩余 1/24） · 组 2：22/24（剩余 2/24） · 昇華 8/8。**
+**主干剩余 3/123 · 组 1：23/24（剩余 1/24） · 组 2：20/24（剩余 4/24） · 昇華 8/8。**
 
 ![毒氣箭矢 · Uber endgame 终极低血版天赋树](images/gas_arrow/tree_03_uber_endgame.png)
 
 [直达 Mobalytics Uber endgame 终极低血版交互式天赋树](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2Cde6aefa8-6928-4cf3-9254-5f8cac7f954d#75cf26c0-6265-471c-a774-585df2322790-passive-tree-2)
 
-较 Endgame 新增 **狂亂揮擊**，组 2 补回 **來自暗影**，移除 **惡性創傷**。
+较 Endgame 新增 **狂亂揮擊**与基石 **秘能箭術**，移除 **惡性創傷**。
 
 1. **靈巧雙手**（Nimble Hands），敏捷与智慧各 +5，技能速度提高 8%。
 2. **正念覺察**（Mindful Awareness），闪避与能量护盾各提高 24%。
@@ -334,7 +335,7 @@ flowchart LR
 29. **殺手本能**（Killer Instinct），武器组 1；满血时攻击伤害提高 40%，低血时提高 60%。
 30. **剝離防禦**（Stripped Defences），武器组 2；曝晒额外降低 5% 抗性。
 31. **過度曝曬**（Overexposure），武器组 2；曝晒效果提高 40%。
-32. **來自暗影**（From the Shadows），武器组 2；伏击技能伤害提高 30%；近期破除潜行时闪避提高 30%，潜行时移速提高 6%。
+32. **秘能箭術**（Arcane Archery），基石天赋。持弓时可在副手装备法杖，装备法杖提供的加成降低 50%。
 
 ## 六、剧情永久奖励
 
@@ -456,3 +457,12 @@ flowchart LR
 | 天赋与涂油 | 火之化身 | Avatar of Fire |
 | 机制 | 擊中致盲 | Blind on Hit |
 | 机制 | 削弱 | Debilitate |
+| 天赋与涂油 | 秘能箭術 | [Arcane Archery](https://poe2db.tw/tw/Arcane_Archery) |
+| 装备与通货 | 符文探求者之喚（符文尖叉） | [Runeseeker's Call](https://poe2db.tw/tw/Runeseekers_Call) ([Runic Fork](https://poe2db.tw/tw/Runic_Fork)) |
+| 技能 | 群星回應 | [The Stars Answer](https://poe2db.tw/tw/The_Stars_Answer) |
+| 装备与通货 | 單挑法杖 | [Dueling Wand](https://poe2db.tw/tw/Dueling_Wand) |
+| 技能 | 法術回音 | [Spellslinger](https://poe2db.tw/tw/Spellslinger) |
+| 装备与通货 | 完美冰川符文 | [Perfect Glacial Rune](https://poe2db.tw/tw/Perfect_Glacial_Rune) |
+| 装备与通货 | 完美暴風符文 | [Perfect Storm Rune](https://poe2db.tw/tw/Perfect_Storm_Rune) |
+| 装备与通货 | 高階冰川符文 | [Greater Glacial Rune](https://poe2db.tw/tw/Greater_Glacial_Rune) |
+| 装备与通货 | 費爾羅的追擊符文 | [Farrul's Rune of the Chase](https://poe2db.tw/tw/Farruls_Rune_of_the_Chase) |

@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- |
 | [陷阱开荒](https://yifuz.github.io/poe2-shadow-guide/index.html) | **Fubgun · 潛伏者**。五阶段推剧情，用 **冰凍陷阱** 创造窗口，再用 **震盪陷阱** 打爆发。 | [攻略原稿](guide.md) · [生成页面](index.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-league-starter-leveling-guide) |
 | [终局陷阱](https://yifuz.github.io/poe2-shadow-guide/endgame.html) | **Fubgun · 潛伏者**。点出 **目標：馬雷葛蘿的工作坊** 后转型，刷图用 **彈片陷阱** 接 **虛無陷阱**，打首领用 **群集陷阱**。 | [攻略原稿](endgame.md) · [生成页面](endgame.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide) |
-| [毒氣箭矢](https://yifuz.github.io/poe2-shadow-guide/gas-arrow.html) | **Fubgun · 潛伏者**。**2026-12-17 三阶配置**。Starter 弓鞋自动引爆 → Endgame 双弓稀有箭袋 → Uber endgame 低血高配。 | [攻略原稿](gas-arrow.md) · [生成页面](gas-arrow.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow) |
+| [毒氣箭矢](https://yifuz.github.io/poe2-shadow-guide/gas-arrow.html) | **Fubgun · 潛伏者**。**2026-12-18 三阶配置**。Starter 弓鞋自动引爆 → Endgame 双弓稀有箭袋 → Uber endgame 低血弓杖（**秘能箭術**＋**符文探求者之喚**）。 | [攻略原稿](gas-arrow.md) · [生成页面](gas-arrow.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/gas-arrow-shadow) |
 | [匕首开荒](https://yifuz.github.io/poe2-shadow-guide/dagger.html) | **GuyThatDies · 刺客**。1–65 级练习潜行突进、穿刺抽取与双武器组切换。 | [攻略原稿](dagger.md) · [生成页面](dagger.html) | [Mobalytics](https://mobalytics.gg/poe-2/builds/shadow-daggers-league-starter) |
 
 > 匕首篇整理自 2026-12-11 的 1.0 上线前理论构筑。46 级底材、第四升及少数新章节译名仍标注待核。
