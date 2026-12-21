@@ -35,10 +35,15 @@ ICON_SPECS: list[tuple[str, str, str]] = [
     ("暗影斗篷", "shroud", "skill"),
     ("寒霜爆", "frost_bomb", "skill"),
     ("元素要害", "elemental_weakness", "skill"),
+    ("冰霜之捷", "herald_of_ice", "skill"),
+    ("閃電之捷", "herald_of_thunder", "skill"),
     ("震盪陷阱", "concussive_trap", "skill"),
     ("冰凍陷阱", "freezing_trap", "skill"),
     ("詛咒地面", "cursed_ground", "support"),
     ("沃拉娜的圍攻", "voranas_siege", "support"),
+    ("達拉的渴望", "diallas_desire", "support"),
+    ("元素專注", "elemental_focus", "support"),
+    ("活躍閃電 II", "living_lightning_2", "support"),
     ("她的宣告", "her_declaration", "support"),
     ("處刑 III", "execute_3", "support"),
     ("極惡打擊 I", "direstrike_1", "support"),
@@ -223,9 +228,11 @@ def inline_md(text: str, embed_base64: bool = False) -> str:
 
 def render_roadmap(embed_base64: bool) -> str:
     steps = [
-        ('阶段 A · Starter', '起步版', ['毒氣箭矢', '火焰行者'], '希望之火配憤怒的誕生，双匕首挂减益'),
-        ('阶段 B · Endgame', '终局双弓版', ['燃焰漩渦', '沃拉娜的圍攻'], '双弓配稀有灌注箭袋，務實主義配貝伊拉的悲痛'),
-        ('阶段 C · Uber endgame', '终极低血版', ['元素匯流', '阿茲里的共融'], '240 精魂，低血弓杖，秘能箭術搭配符文探求者之喚'),
+        ('Starter', '起步', ['毒氣箭矢', '火焰行者'], '希望之火配憤怒的誕生，双匕首挂减益'),
+        ('Midgame', '中期', ['偷取視覺', '魔力痕跡'], '三色珠宝启动偷取視覺，项链至少 45 精魂'),
+        ('Endgame', '双弓', ['燃焰漩渦', '沃拉娜的圍攻'], '稀有弓配灌注箭袋，務實主義配貝伊拉的悲痛'),
+        ('Uber endgame', '低血', ['元素匯流', '阿茲里的共融'], '240 精魂，组 1 用灌注箭袋，组 2 用單挑法杖挂减益'),
+        ('Aspirational', '毕业双捷', ['冰霜之捷', '閃電之捷'], '镜子级狂戰者之弓配符文探求者之喚，双捷清图'),
     ]
     cards = []
     for idx, (lvl, title, skills, desc) in enumerate(steps):
@@ -514,7 +521,7 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略</title>
+<title>Fubgun《流放之路 2》1.0 暗影毒氣箭矢五阶攻略</title>
 <style>
   :root {{
     --bg: #111318;
@@ -1308,8 +1315,8 @@ def build_html(body_html: str, toc_items: list[tuple[int, str, str]], default_th
           <span class="tag">暗影刺客 · 潛伏者毒氣箭矢</span>
           <span class="tag">简中正文 · 繁中游戏术语</span>
         </div>
-        <h1>Fubgun《流放之路 2》1.0 暗影毒氣箭矢三阶攻略</h1>
-        <p class="hero-sub">2026-12-18 三阶配置 · Starter 弓鞋自动引爆 → Endgame 双弓稀有箭袋 → Uber endgame 低血弓杖（秘能箭術＋符文探求者之喚）</p>
+        <h1>Fubgun《流放之路 2》1.0 暗影毒氣箭矢五阶攻略</h1>
+        <p class="hero-sub">2026-12-20 五阶配置 · Starter 起步 → Midgame 中期 → Endgame 双弓 → Uber 低血 → Aspirational 毕业双捷</p>
       </header>
 
       <main class="content">
